@@ -215,8 +215,41 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
         </div>
       </article>
 
-      <!-- DocQA -->
+      <!-- AskArchna -->
       <article class="project rev">
+        <div class="media diagram" role="img" aria-label="AskArchna pipeline: a question is rewritten with the chat history, matched against each app's knowledge in a pgvector store, answered by an LLM with citations, and the exchange is saved to memory">
+          <div class="flow">
+            <div class="row"><span class="node">3 knowledge bases</span><span class="arrow">→</span><span class="node">heading-aware chunks</span><span class="arrow">→</span><span class="node hl">pgvector</span></div>
+            <div class="row"><span class="arrow">→</span><span class="node">rewrite follow-up</span><span class="arrow">→</span><span class="node">retrieve per app</span></div>
+            <div class="row"><span class="arrow">→</span><span class="node hl">LLM answers with [n] citations</span></div>
+            <div class="row"><span class="arrow">→</span><span class="node ok">citations checked</span><span class="node ok">chat memory saved</span></div>
+          </div>
+          <div class="metrics">
+            <div><b>0.94</b><span>hit@4 retrieval</span></div>
+            <div><b>32</b><span>labelled eval questions</span></div>
+            <div><b>3</b><span>apps it answers for</span></div>
+          </div>
+          <div class="cap">Measured with the offline baseline embeddings in CI on every push.</div>
+        </div>
+        <div>
+          <div class="tagline"><span class="pill live">Live</span><span class="pill">RAG · LangChain</span></div>
+          <h3>AskArchna: RAG assistant for my portfolio, SpendZen and UrbanrisePro</h3>
+          <p class="what">The chat button in the corner of this page. Ask it about my work and it answers from this site's content, with sources.</p>
+          <ul>
+            <li>A LangGraph StateGraph (condense, retrieve, generate, remember) with chat memory in a Postgres checkpointer and long-term memory per session.</li>
+            <li>Embeddings in a PostgreSQL + pgvector store on Supabase, filtered per app, rebuilt automatically when the content changes.</li>
+            <li>A FastAPI service deployed as a serverless Python function on Vercel, with health checks, a CORS allow-list and a per-visitor rate limit. The LLM provider switches with one setting; it runs on Groq today.</li>
+            <li>Every answer's citations are checked in code, and it declines questions its sources can't answer.</li>
+          </ul>
+          <div class="tech"><span>Python</span><span>LangChain</span><span>LangGraph</span><span>pgvector</span><span>Supabase</span><span>FastAPI</span><span>Groq</span><span>Vercel</span><span>GitHub Actions</span></div>
+          <div class="links">
+            <a href="#askarchna" data-askarchna-open>Try it now</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- DocQA -->
+      <article class="project">
         <div class="media diagram" role="img" aria-label="DocQA pipeline: documents are chunked, searched with BM25 and dense retrieval, fused, answered by Claude with citations, then citations are validated and an LLM judge grades the answer">
           <div class="flow">
             <div class="row"><span class="node">61 FastAPI docs</span><span class="arrow">→</span><span class="node">heading-aware chunks</span></div>
@@ -248,7 +281,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
       </article>
 
       <!-- HireAI -->
-      <article class="project">
+      <article class="project rev">
         <div class="media">
           <img src="assets/hireai.webp" width="1000" height="454" alt="HireAI landing page: hire with confidence, powered by AI, with resume summary, AI match score and interview question features" loading="lazy">
         </div>
@@ -270,7 +303,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
       </article>
 
       <!-- UrbanrisePro -->
-      <article class="project rev">
+      <article class="project">
         <div class="media">
           <img src="assets/urbanrisepro.webp" width="1000" height="608" alt="UrbanrisePro sign-in screen with English and Tamil language toggle and separate resident, provider and admin access" loading="lazy">
         </div>
@@ -292,7 +325,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
       </article>
 
       <!-- Ramcharitmanas -->
-      <article class="project">
+      <article class="project rev">
         <div class="media diagram">
           <div class="reel">
             <div class="phone" role="img" aria-label="Illustration of a vertical reel with a verse shown on a scroll card">
@@ -321,7 +354,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
       </article>
 
       <!-- n8n workflows -->
-      <article class="project rev">
+      <article class="project">
         <div class="media diagram">
           <div class="flow">
             <div class="row"><span class="node">Sheet row</span><span class="arrow">→</span><span class="node hl">GPT-4o-mini prompt</span><span class="arrow">→</span><span class="node">Replicate (Kling)</span><span class="arrow">→</span><span class="node ok">video URL</span></div>
@@ -350,10 +383,10 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
       <div class="next">
         <div>
           <div class="eyebrow" style="color:#c7d2fe">Building next</div>
-          <h3>RAG chatbot and voicebot for SpendZen and UrbanrisePro</h3>
-          <p>An in-app assistant that answers questions from each app's own data, by text or by voice, with conversation memory.</p>
+          <h3>AskArchna by voice, inside SpendZen and UrbanrisePro</h3>
+          <p>The same assistant as a voicebot, and as a chat button inside each app, answering from that app's own help content.</p>
         </div>
-        <div class="stack"><span>LangChain</span><span>Vector store</span><span>Embeddings</span><span>Memory</span><span>Voice</span></div>
+        <div class="stack"><span>Speech to text</span><span>Text to speech</span><span>LangChain</span><span>pgvector</span><span>Memory</span></div>
       </div>
     </div>
   </section>
@@ -402,7 +435,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
         <div class="tl">
           <div class="when">Oct 2023 to now</div>
           <h4>Independent AI projects and certifications</h4>
-          <p>Designed, built and deployed SpendZen, HireAI, UrbanrisePro, DocQA and the n8n workflows above. Earned three Dell Boomi certifications in 2024 and joined the Generative AI for Professionals program at IIT Patna.</p>
+          <p>Designed, built and deployed AskArchna, SpendZen, HireAI, UrbanrisePro, DocQA and the n8n workflows above. Earned three Dell Boomi certifications in 2024 and joined the Generative AI for Professionals program at IIT Patna.</p>
         </div>
         <div class="tl">
           <div class="when">Mar 2023 to Sep 2023</div>
