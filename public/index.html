@@ -234,14 +234,15 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
         <div>
           <div class="tagline"><span class="pill live">Live</span><span class="pill">RAG · LangChain</span></div>
           <h3>AskArchna: RAG assistant for my portfolio, SpendZen and UrbanrisePro</h3>
-          <p class="what">The chat button in the corner of this page. Ask it about my work and it answers from this site's content, with sources.</p>
+          <p class="what">The chat button in the corner of this page. Ask it about my work by typing or out loud, and it answers from this site's content, with sources.</p>
           <ul>
             <li>A LangGraph StateGraph (condense, retrieve, generate, remember) with chat memory in a Postgres checkpointer and long-term memory per session.</li>
             <li>Embeddings in a PostgreSQL + pgvector store on Supabase, filtered per app, rebuilt automatically when the content changes.</li>
             <li>A FastAPI service deployed as a serverless Python function on Vercel, with health checks, a CORS allow-list and a per-visitor rate limit. The LLM provider switches with one setting; it runs on Groq today.</li>
             <li>Every answer's citations are checked in code, and it declines questions its sources can't answer.</li>
+            <li>Voice mode: Whisper on Groq turns a spoken question into text, the same graph answers it in the same chat session, and the answer is read aloud.</li>
           </ul>
-          <div class="tech"><span>Python</span><span>LangChain</span><span>LangGraph</span><span>pgvector</span><span>Supabase</span><span>FastAPI</span><span>Groq</span><span>Vercel</span><span>GitHub Actions</span></div>
+          <div class="tech"><span>Python</span><span>LangChain</span><span>LangGraph</span><span>pgvector</span><span>Supabase</span><span>FastAPI</span><span>Groq</span><span>Whisper</span><span>Vercel</span><span>GitHub Actions</span></div>
           <div class="links">
             <a href="#askarchna" data-askarchna-open>Try it now</a>
           </div>
@@ -383,8 +384,8 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
       <div class="next">
         <div>
           <div class="eyebrow" style="color:#c7d2fe">Building next</div>
-          <h3>AskArchna by voice, inside SpendZen and UrbanrisePro</h3>
-          <p>The same assistant as a voicebot, and as a chat button inside each app, answering from that app's own help content.</p>
+          <h3>AskArchna inside SpendZen and UrbanrisePro</h3>
+          <p>The same assistant, with chat and voice, as a button inside each app, answering from that app's own help content.</p>
         </div>
         <div class="stack"><span>Speech to text</span><span>Text to speech</span><span>LangChain</span><span>pgvector</span><span>Memory</span></div>
       </div>
