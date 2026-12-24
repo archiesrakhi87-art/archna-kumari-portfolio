@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Archna Kumari | AI Automation & Generative AI Developer</title>
-<meta name="description" content="Archna Kumari builds working GenAI systems: live full-stack apps, a citation-grounded RAG system with an evaluation harness, and n8n AI automation workflows. Dell Boomi certified. Chennai, open to remote.">
+<title>Archna Kumari | AI Automation & GenAI Developer · AI agents, MCP, RAG</title>
+<meta name="description" content="Archna Kumari builds AI agents that connect to real business systems, with guardrails, human approval and tests: PunchPilot (MCP server and LangGraph agent), AskArchna (live RAG chat and voice) and DocQA (RAG with an evaluation harness). Ex-Kronos/UKG consultant, Dell Boomi certified. Chennai, open to remote.">
 <meta property="og:title" content="Archna Kumari | AI Automation & Generative AI Developer">
-<meta property="og:description" content="Live GenAI apps, a RAG system with an evaluation harness, and n8n AI workflows. Dell Boomi certified integration developer.">
+<meta property="og:description" content="AI agents with guardrails and human approval, live RAG chat and voice, and a RAG evaluation harness. Ex-Kronos/UKG consultant, Dell Boomi certified.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234338ca'/><text x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='white' text-anchor='middle'>AK</text></svg>">
 <style>
@@ -164,11 +164,12 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
   <!-- HERO -->
   <div class="wrap hero">
     <span class="badge"><i></i> Available immediately · Chennai · Open to remote</span>
-    <h1>I build GenAI systems<br><span class="grad">that actually ship.</span></h1>
-    <p class="role">AI Automation &amp; Generative AI Developer · Dell Boomi Certified Integration Developer</p>
-    <p class="lead">Three live apps, a citation-grounded RAG system with its own evaluation harness, and n8n workflows that put the OpenAI, Claude and Gemini APIs to work with structured outputs, embeddings, a vector store and human approval steps. Before GenAI I configured Kronos workforce systems as a consultant, and before that I taught science for six years, so I can explain technical systems clearly to the people who use them.</p>
+    <h1>I build AI agents<br><span class="grad">for real business systems.</span></h1>
+    <p class="role">AI Automation &amp; GenAI Developer · AI agents (MCP, LangGraph, n8n) · RAG · Ex-Kronos/UKG consultant · Dell Boomi certified</p>
+    <p class="lead">My agents connect to workforce, HR and integration systems, with guardrails, human approval and tests. PunchPilot is an MCP server and LangGraph agent that audits timesheets and changes nothing until a manager approves. AskArchna, the chat and voice assistant on this page, answers from my work with sources. Before GenAI I configured Kronos workforce systems as a consultant, and before that I taught science for six years, so I can explain technical systems clearly to the people who use them.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="#projects">See my projects</a>
+      <a class="btn btn-primary" href="#punchpilot">See PunchPilot</a>
+      <a class="btn btn-ghost" href="#askarchna" data-askarchna-open>Talk to AskArchna</a>
       <a class="btn btn-ghost" href="assets/Archna_Kumari_Resume.pdf" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
         Download resume
@@ -178,9 +179,9 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
     </div>
 
     <div class="stats" aria-label="Highlights">
-      <div class="stat"><b>3</b><span>live AI and web apps</span></div>
-      <div class="stat"><b>36</b><span>labelled questions in my RAG eval set</span></div>
-      <div class="stat"><b>5+</b><span>n8n AI and integration workflows</span></div>
+      <div class="stat"><b>120/120</b><span>planted timesheet errors found by PunchPilot, 0 false flags</span></div>
+      <div class="stat"><b>0.97</b><span>hit@4 retrieval in AskArchna, on 32 labelled questions</span></div>
+      <div class="stat"><b>4</b><span>apps you can open live (one still in progress)</span></div>
       <div class="stat"><b>3</b><span>Dell Boomi certifications</span></div>
     </div>
   </div>
@@ -190,27 +191,38 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
     <div class="wrap">
       <div class="eyebrow">Projects</div>
       <h2>Things I have built and shipped</h2>
-      <p class="sub">Each project is real and running or reproducible. Links go to the live app or the code.</p>
+      <p class="sub">Three flagship projects first, then more work. Each one is real and running or reproducible, and links go to the live app or the code.</p>
 
-      <!-- SpendZen -->
-      <article class="project">
-        <div class="media">
-          <img src="assets/spendzen.webp" width="1000" height="482" alt="SpendZen landing page: track every subscription and renewal without linking your bank" loading="lazy">
+      <!-- PunchPilot -->
+      <article class="project" id="punchpilot">
+        <div class="media diagram" role="img" aria-label="PunchPilot flow: a request passes an input guard, the LangGraph agent calls read-only MCP tools, drafts a typed report, an output check drops unsupported claims, fixes become pending rows, and only a manager can approve them">
+          <div class="flow">
+            <div class="row"><span class="node">request</span><span class="arrow">→</span><span class="node ok">input guard</span><span class="arrow">→</span><span class="node hl">LangGraph agent</span></div>
+            <div class="row"><span class="arrow">→</span><span class="node hl">wfm-mcp: 5 read tools</span><span class="arrow">→</span><span class="node">typed report</span></div>
+            <div class="row"><span class="arrow">→</span><span class="node ok">output check</span><span class="arrow">→</span><span class="node">pending fixes</span></div>
+            <div class="row"><span class="arrow">→</span><span class="node ok">manager approves</span><span class="node">audit log</span></div>
+          </div>
+          <div class="metrics">
+            <div><b>120/120</b><span>planted errors found</span></div>
+            <div><b>0</b><span>false flags</span></div>
+            <div><b>40/40</b><span>swap decisions correct</span></div>
+          </div>
+          <div class="cap">All data is synthetic. The rule engine is scored against an answer key in CI. The small guard model has not been run live yet; the tests use a scripted stand-in.</div>
         </div>
         <div>
-          <div class="tagline"><span class="pill live">Live</span><span class="pill">GenAI · Full stack</span></div>
-          <h3>SpendZen: AI-powered subscription spend manager</h3>
-          <p class="what">A web app that lets businesses and households track recurring spend without linking a bank account.</p>
+          <div class="tagline"><span class="pill">AI agent · MCP</span><span class="pill">Guardrails · Human approval</span></div>
+          <h3>PunchPilot: workforce AI agent with an MCP server and manager approval</h3>
+          <p class="what">Audits timesheets and shift swaps the way a payroll team would, and suggests fixes that change nothing until a manager approves them. It builds on my Kronos/UKG work.</p>
           <ul>
-            <li><b>AI receipt import:</b> Gemini pulls vendor, cost, billing cycle and renewal date out of emails, using structured function-calling output with a confidence score.</li>
-            <li>Eight user roles enforced with Postgres row-level security, plus an approval workflow, audit log and plan-based billing with Paddle webhook sync.</li>
-            <li>Renewal reminders and price-increase alerts from a secured daily cron job.</li>
-            <li>A two-workflow n8n marketing pipeline: GPT writes ad concepts and a 5-scene script, JSON2Video renders the video, and a Google Sheets approval step posts it to LinkedIn through the REST API.</li>
+            <li><b>wfm-mcp:</b> my own MCP server with five read-only tools and typed inputs and outputs. It has no approve tool, so the model can never approve its own changes.</li>
+            <li><b>LangGraph agent:</b> plan, tools, draft, propose and an approval pause. Each suggested fix becomes a pending row with before and after rule checks, who proposed it and who decided.</li>
+            <li><b>Guardrails:</b> prompt-injection blocking, tool results treated as data, an output check that drops any finding the rule engine didn't find, masked personal details, and per-site roles for managers.</li>
+            <li><b>Jira:</b> reads tickets, checks each one against the data, and replies only after a manager approves.</li>
+            <li><b>Docker and CI:</b> one image for the server, the agent and n8n, built and tested on every push.</li>
           </ul>
-          <div class="tech"><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Supabase</span><span>Postgres RLS</span><span>Gemini API</span><span>n8n</span><span>Vercel</span></div>
+          <div class="tech"><span>Python</span><span>MCP Python SDK</span><span>LangGraph</span><span>Pydantic</span><span>Groq</span><span>n8n</span><span>Jira</span><span>Docker</span><span>GitHub Actions</span><span>pytest</span></div>
           <div class="links">
-            <a href="https://spend-zen.live/" target="_blank" rel="noopener">Open live app ↗</a>
-            <a href="https://github.com/archiesrakhi87-art/spend-zen-control-629c8732" target="_blank" rel="noopener">View code ↗</a>
+            <a href="https://github.com/archiesrakhi87-art/punchpilot" target="_blank" rel="noopener">View code and results ↗</a>
           </div>
         </div>
       </article>
@@ -251,12 +263,12 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
 
       <!-- DocQA -->
       <article class="project">
-        <div class="media diagram" role="img" aria-label="DocQA pipeline: documents are chunked, searched with BM25 and dense retrieval, fused, answered by Claude with citations, then citations are validated and an LLM judge grades the answer">
+        <div class="media diagram" role="img" aria-label="DocQA pipeline: documents are chunked, searched with BM25 and dense retrieval, fused, answered by Claude with citations, then citations are validated; an LLM judge for answers is built, with results still pending">
           <div class="flow">
             <div class="row"><span class="node">61 FastAPI docs</span><span class="arrow">→</span><span class="node">heading-aware chunks</span></div>
             <div class="row"><span class="arrow">→</span><span class="node">BM25</span><span class="node">dense</span><span class="arrow">→</span><span class="node hl">RRF fusion</span><span class="arrow">→</span><span class="node">rerank</span></div>
             <div class="row"><span class="arrow">→</span><span class="node hl">Claude answers with [n] citations</span></div>
-            <div class="row"><span class="arrow">→</span><span class="node ok">citations validated</span><span class="node ok">LLM judge</span></div>
+            <div class="row"><span class="arrow">→</span><span class="node ok">citations validated</span><span class="node">LLM judge (results pending)</span></div>
           </div>
           <div class="metrics">
             <div><b>735</b><span>chunks indexed</span></div>
@@ -270,19 +282,42 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
           <h3>DocQA: citation-grounded RAG with an evaluation harness</h3>
           <p class="what">Ask questions about the FastAPI docs and get answers that cite the exact passages they came from. The point is the measurement, not the chat box.</p>
           <ul>
-            <li>Heading-aware chunking, BM25 and dense retrieval fused with Reciprocal Rank Fusion, and an optional cross-encoder or Claude reranker.</li>
+            <li>Heading-aware chunking, BM25 and dense retrieval fused with Reciprocal Rank Fusion, and an optional cross-encoder or Claude reranker (built and unit-tested, not measured yet).</li>
             <li>Code checks every citation, flags invented sources and declines questions the docs can't answer.</li>
-            <li>Scores each stage with recall@k, MRR and nDCG, and grades answers for correctness and faithfulness with an LLM judge.</li>
+            <li>Scores retrieval with recall@k, MRR and nDCG on 36 labelled questions. An LLM-judge harness for answer correctness and faithfulness is built; answer-level results are pending.</li>
           </ul>
-          <div class="tech"><span>Python</span><span>Claude API</span><span>BM25</span><span>Embeddings</span><span>RRF</span><span>LLM-as-judge</span><span>pytest</span></div>
+          <div class="tech"><span>Python</span><span>Claude API</span><span>BM25</span><span>Embeddings</span><span>RRF</span><span>LLM-judge harness</span><span>pytest</span></div>
           <div class="links">
             <a href="https://github.com/archiesrakhi87-art/DocQA" target="_blank" rel="noopener">View code and results ↗</a>
           </div>
         </div>
       </article>
 
-      <!-- HireAI -->
+      <!-- SpendZen -->
       <article class="project rev">
+        <div class="media">
+          <img src="assets/spendzen.webp" width="1000" height="482" alt="SpendZen landing page: track every subscription and renewal without linking your bank" loading="lazy">
+        </div>
+        <div>
+          <div class="tagline"><span class="pill live">Live</span><span class="pill">GenAI · Full stack</span></div>
+          <h3>SpendZen: AI-powered subscription spend manager</h3>
+          <p class="what">A web app that lets businesses and households track recurring spend without linking a bank account.</p>
+          <ul>
+            <li><b>AI receipt import:</b> Gemini pulls vendor, cost, billing cycle and renewal date out of emails, using structured function-calling output with a confidence score.</li>
+            <li>Eight user roles enforced with Postgres row-level security, plus an approval workflow, audit log and plan-based billing with Paddle webhook sync.</li>
+            <li>Renewal reminders and price-increase alerts from a secured daily cron job.</li>
+            <li>A two-workflow n8n marketing pipeline: GPT writes ad concepts and a 5-scene script, JSON2Video renders the video, and a Google Sheets approval step posts it to LinkedIn through the REST API.</li>
+          </ul>
+          <div class="tech"><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Supabase</span><span>Postgres RLS</span><span>Gemini API</span><span>n8n</span><span>Vercel</span></div>
+          <div class="links">
+            <a href="https://spend-zen.live/" target="_blank" rel="noopener">Open live app ↗</a>
+            <a href="https://github.com/archiesrakhi87-art/spend-zen-control-629c8732" target="_blank" rel="noopener">View code ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- HireAI -->
+      <article class="project">
         <div class="media">
           <img src="assets/hireai.webp" width="1000" height="454" alt="HireAI landing page: hire with confidence, powered by AI, with resume summary, AI match score and interview question features" loading="lazy">
         </div>
@@ -304,12 +339,12 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
       </article>
 
       <!-- UrbanrisePro -->
-      <article class="project">
+      <article class="project rev">
         <div class="media">
           <img src="assets/urbanrisepro.webp" width="1000" height="608" alt="UrbanrisePro sign-in screen with English and Tamil language toggle and separate resident, provider and admin access" loading="lazy">
         </div>
         <div>
-          <div class="tagline"><span class="pill wip">In progress</span><span class="pill">Full stack · Marketplace</span></div>
+          <div class="tagline"><span class="pill live">Live</span><span class="pill wip">Still in progress</span><span class="pill">Full stack · Marketplace</span></div>
           <h3>UrbanrisePro: hyperlocal services marketplace for Tamil Nadu</h3>
           <p class="what">A mobile-first board that connects residents of Tier 2 and 3 towns with verified local electricians, plumbers and cleaners, in English and Tamil.</p>
           <ul>
@@ -326,7 +361,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
       </article>
 
       <!-- Ramcharitmanas -->
-      <article class="project rev">
+      <article class="project">
         <div class="media diagram">
           <div class="reel">
             <div class="phone" role="img" aria-label="Illustration of a vertical reel with a verse shown on a scroll card">
@@ -355,7 +390,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
       </article>
 
       <!-- n8n workflows -->
-      <article class="project">
+      <article class="project rev">
         <div class="media diagram">
           <div class="flow">
             <div class="row"><span class="node">Sheet row</span><span class="arrow">→</span><span class="node hl">GPT-4o-mini prompt</span><span class="arrow">→</span><span class="node">Replicate (Kling)</span><span class="arrow">→</span><span class="node ok">video URL</span></div>
@@ -384,10 +419,10 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
       <div class="next">
         <div>
           <div class="eyebrow" style="color:#c7d2fe">Building next</div>
-          <h3>AskArchna inside SpendZen and UrbanrisePro</h3>
-          <p>The same assistant, with chat and voice, as a button inside each app, answering from that app's own help content.</p>
+          <h3>PunchPilot phase 6: measured guardrails</h3>
+          <p>Running the guard model live against an attack set and publishing the block rate, plus tracing, cost and latency numbers for every run.</p>
         </div>
-        <div class="stack"><span>Speech to text</span><span>Text to speech</span><span>LangChain</span><span>pgvector</span><span>Memory</span></div>
+        <div class="stack"><span>Attack set</span><span>Guard model</span><span>Tracing</span><span>Cost per run</span><span>p50/p95 latency</span></div>
       </div>
     </div>
   </section>
@@ -401,7 +436,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
       <div class="grid3">
         <div class="card">
           <h4>GenAI and LLM</h4>
-          <div class="chips"><span>OpenAI API</span><span>Claude API</span><span>Gemini API</span><span>Groq API</span><span>LangChain</span><span>LangGraph</span><span>Prompt engineering</span><span>Structured outputs</span><span>Function calling</span><span>Embeddings</span><span>pgvector (Supabase)</span><span>RAG</span><span>Reranking</span><span>AI agents</span><span>Chatbots</span><span>LLM evaluation</span></div>
+          <div class="chips"><span>OpenAI API</span><span>Claude API</span><span>Gemini API</span><span>Groq API</span><span>LangChain</span><span>LangGraph</span><span>Prompt engineering</span><span>Structured outputs</span><span>Function calling</span><span>Embeddings</span><span>pgvector (Supabase)</span><span>RAG</span><span>Reranking</span><span>AI agents</span><span>MCP (own server)</span><span>LLM guardrails</span><span>Human-in-the-loop approval</span><span>Chatbots</span><span>Voice bots (Whisper)</span><span>LLM evaluation</span></div>
         </div>
         <div class="card">
           <h4>Automation and integration</h4>
@@ -409,7 +444,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
         </div>
         <div class="card">
           <h4>Build and data</h4>
-          <div class="chips"><span>TypeScript</span><span>React</span><span>Node.js</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Supabase</span><span>SQL Server</span><span>Vercel</span><span>Git / GitHub</span><span>GitHub Actions</span><span>pytest</span><span>Lovable</span><span>Replit</span><span>Codex</span></div>
+          <div class="chips"><span>TypeScript</span><span>React</span><span>Node.js</span><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Supabase</span><span>SQL Server</span><span>Vercel</span><span>Docker</span><span>Git / GitHub</span><span>GitHub Actions</span><span>pytest</span><span>Lovable</span><span>Replit</span><span>Codex</span></div>
         </div>
         <div class="card">
           <h4>Workforce management</h4>
@@ -421,7 +456,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
         </div>
         <div class="card">
           <h4>Studying now (IIT Patna)</h4>
-          <div class="chips"><span>LlamaIndex</span><span>CrewAI</span><span>MCP</span><span>Pinecone</span><span>Chroma</span><span>FAISS</span><span>Voice bots</span><span>RAGAS</span><span>Docker</span></div>
+          <div class="chips"><span>LlamaIndex</span><span>CrewAI</span><span>Pinecone</span><span>Chroma</span><span>FAISS</span><span>RAGAS</span></div>
         </div>
       </div>
     </div>
@@ -436,7 +471,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
         <div class="tl">
           <div class="when">Oct 2023 to now</div>
           <h4>Independent AI projects and certifications</h4>
-          <p>Designed, built and deployed AskArchna, SpendZen, HireAI, UrbanrisePro, DocQA and the n8n workflows above. Earned three Dell Boomi certifications in 2024 and joined the Generative AI for Professionals program at IIT Patna.</p>
+          <p>Designed and built PunchPilot, AskArchna, DocQA, SpendZen, HireAI, UrbanrisePro and the n8n workflows above, and deployed the live ones. Earned three Dell Boomi certifications in 2024 and joined the Generative AI for Professionals program at IIT Patna.</p>
         </div>
         <div class="tl">
           <div class="when">Mar 2023 to Sep 2023</div>
@@ -444,9 +479,24 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
           <p>Configured Kronos WFC timekeeping, scheduling, pay policies and accruals for client pay rules; built Hyperfind queries and reports; resolved production incidents on Kronos WFC 8.1.17; tested the mobile app and GTOR before release.</p>
         </div>
         <div class="tl">
-          <div class="when">2010 to 2018</div>
-          <h4>Science teacher</h4>
-          <p>Taught science at RPHS Noawan, Bihar (Government of Bihar) and Trinity Model Secondary School, Telangana. Designed lesson plans and assessments and improved student engagement.</p>
+          <div class="when">Aug 2018 to Feb 2023</div>
+          <h4>Career break for childcare</h4>
+          <p>Time with my family. I came back to work in March 2023.</p>
+        </div>
+        <div class="tl">
+          <div class="when">Aug 2013 to Jul 2018</div>
+          <h4>TGT Science Teacher, RPHS Noawan, Bihar (Government of Bihar)</h4>
+          <p>Designed lesson plans and assessments and built students' analytical and problem-solving skills.</p>
+        </div>
+        <div class="tl">
+          <div class="when">May 2011 to Jul 2013</div>
+          <h4>Career break for family responsibilities</h4>
+          <p>Completed my M.Sc. in Chemistry in 2012.</p>
+        </div>
+        <div class="tl">
+          <div class="when">May 2010 to May 2011</div>
+          <h4>Science Teacher, Trinity Model Secondary School, Telangana</h4>
+          <p>Taught the science curriculum and improved student engagement.</p>
         </div>
       </div>
     </div>
@@ -456,14 +506,15 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
   <section id="certifications">
     <div class="wrap">
       <div class="eyebrow">Certifications and education</div>
-      <h2>Credentials</h2>
+      <h2>Verify me</h2>
+      <p class="sub">Every credential with a way to check it.</p>
       <div class="certs">
-        <div class="cert"><div class="ic">AI</div><div><b>Generative AI for Professionals</b><span>IIT Patna · ongoing</span></div></div>
-        <div class="cert"><div class="ic">DB</div><div><b>Dell Boomi Professional Integration Developer</b><span>Jul 2024 · verifiable on LinkedIn</span></div></div>
+        <div class="cert"><div class="ic">AI</div><div><b>Generative AI for Professionals</b><span>IIT Patna · ongoing · <a href="https://verification.iitpatna.com/verify/IITP/GIP/USDC/4001" target="_blank" rel="noopener">Verify ↗</a></span></div></div>
+        <div class="cert"><div class="ic">DB</div><div><b>Dell Boomi Professional Integration Developer</b><span>Jul 2024 · <a href="https://www.linkedin.com/in/archna-kumari-414724288" target="_blank" rel="noopener">Verify on LinkedIn ↗</a></span></div></div>
         <div class="cert"><div class="ic">DB</div><div><b>Dell Boomi Associate Integration Developer</b><span>Mar 2024</span></div></div>
         <div class="cert"><div class="ic">DB</div><div><b>Dell Boomi Associate Master Data Hub</b><span>Mar 2024</span></div></div>
         <div class="cert"><div class="ic">UKG</div><div><b>UKG Pro WFM Certification</b><span>Workforce management</span></div></div>
-        <div class="cert"><div class="ic">Ed</div><div><b>M.Sc. Chemistry, B.Ed., B.Sc. Chemistry</b><span>Madurai Kamaraj University · RIE Bhopal · University of Pune</span></div></div>
+        <div class="cert"><div class="ic">Ed</div><div><b>M.Sc. Chemistry, B.Ed., B.Sc. Chemistry</b><span>M.Sc. 2012, Madurai Kamaraj University · B.Ed. 2010, RIE Bhopal · B.Sc. 2008, University of Pune</span></div></div>
       </div>
     </div>
   </section>
@@ -488,9 +539,11 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Archna Kumari · Chennai, India · Languages: English, Hindi</div>
+  <div class="wrap">© 2026 Archna Kumari · Chennai, India · Languages: English, Hindi · Last updated December 2026</div>
 </footer>
 <!-- AskArchna chat assistant, served from askarchna.vercel.app. -->
 <script src="assets/askarchna-widget.js" data-app="portfolio" data-api="https://askarchna.vercel.app" defer></script>
+<!-- Vercel Web Analytics: counts visits once Analytics is turned on for this project in Vercel. -->
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
