@@ -50,6 +50,11 @@ header.nav{position:sticky;top:0;z-index:5;background:rgba(251,250,248,.9);backd
 .hero .role{font-size:clamp(17px,2.4vw,21px);color:var(--muted);margin:0 0 18px;max-width:760px}
 .hero p.lead{max-width:720px;font-size:17px;margin:0 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
+.intro{margin:36px 0 0;max-width:880px}
+.intro figcaption{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.intro figcaption b{font-size:18px}
+.intro figcaption span{color:var(--muted);font-size:15px}
+.intro video{width:100%;display:block;border-radius:14px;border:1px solid var(--line);background:#000}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .stat b{display:block;font-size:26px;letter-spacing:-.02em}
@@ -177,6 +182,14 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
       <a class="btn btn-ghost" href="https://github.com/archiesrakhi87-art" target="_blank" rel="noopener">GitHub</a>
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/archna-kumari-414724288" target="_blank" rel="noopener">LinkedIn</a>
     </div>
+
+    <figure class="intro" id="intro">
+      <figcaption><b>Meet Archna in 3 minutes</b><span>Who I am, what I build and how I work, in my own words.</span></figcaption>
+      <video controls preload="metadata" playsinline poster="assets/archna-intro-poster.jpg" aria-label="Archna Kumari introduces herself and her work, with captions">
+        <source src="assets/archna-intro.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="assets/archna-intro.mp4">Download it (MP4, 27 MB)</a>.
+      </video>
+    </figure>
 
     <div class="stats" aria-label="Highlights">
       <div class="stat"><b>120/120</b><span>planted timesheet errors found by PunchPilot, 0 false flags</span></div>
