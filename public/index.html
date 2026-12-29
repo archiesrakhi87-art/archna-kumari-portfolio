@@ -218,10 +218,13 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
             <li><b>LangGraph agent:</b> plan, tools, draft, propose and an approval pause. Each suggested fix becomes a pending row with before and after rule checks, who proposed it and who decided.</li>
             <li><b>Guardrails:</b> prompt-injection blocking, tool results treated as data, an output check that drops any finding the rule engine didn't find, masked personal details, and per-site roles for managers.</li>
             <li><b>Jira:</b> reads tickets, checks each one against the data, and replies only after a manager approves.</li>
+            <li><b>Red team:</b> 59 attacks I wrote and 22 normal requests. The fixed checks alone stop 33 of 59 and wrongly block 1 of 22; in the worst-case runs, 0 of 8 wrong approvals reached the queue.</li>
+            <li><b>Web app:</b> a Streamlit page that replays recorded runs, labelled with the model that made each one, and lets you approve or reject the suggested changes as the manager. Live runs on Groq are capped per day.</li>
             <li><b>Docker and CI:</b> one image for the server, the agent and n8n, built and tested on every push.</li>
           </ul>
-          <div class="tech"><span>Python</span><span>MCP Python SDK</span><span>LangGraph</span><span>Pydantic</span><span>Groq</span><span>n8n</span><span>Jira</span><span>Docker</span><span>GitHub Actions</span><span>pytest</span></div>
+          <div class="tech"><span>Python</span><span>MCP Python SDK</span><span>LangGraph</span><span>Pydantic</span><span>Groq</span><span>n8n</span><span>Jira</span><span>Docker</span><span>GitHub Actions</span><span>pytest</span><span>Streamlit</span></div>
           <div class="links">
+            <a href="https://punchpilot.streamlit.app" target="_blank" rel="noopener">Try the live demo ↗</a>
             <a href="punchpilot.html">Read the case study</a>
             <a href="https://github.com/archiesrakhi87-art/punchpilot" target="_blank" rel="noopener">View code and results ↗</a>
           </div>
@@ -420,10 +423,10 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
       <div class="next">
         <div>
           <div class="eyebrow" style="color:#c7d2fe">Building next</div>
-          <h3>PunchPilot phase 6: measured guardrails</h3>
-          <p>Running the guard model live against an attack set and publishing the block rate, plus tracing, cost and latency numbers for every run.</p>
+          <h3>PunchPilot: the guard model, run live</h3>
+          <p>Running the Prompt Guard model live against my 59-attack set and publishing its block rate next to the fixed checks, and adding a recorded live Groq run to the web app.</p>
         </div>
-        <div class="stack"><span>Attack set</span><span>Guard model</span><span>Tracing</span><span>Cost per run</span><span>p50/p95 latency</span></div>
+        <div class="stack"><span>Attack set</span><span>Prompt Guard</span><span>Groq</span><span>Block rate</span><span>Live recording</span></div>
       </div>
     </div>
   </section>
