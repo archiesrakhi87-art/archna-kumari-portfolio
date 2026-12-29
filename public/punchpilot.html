@@ -46,6 +46,9 @@ header.nav{position:sticky;top:0;z-index:5;background:rgba(251,250,248,.9);backd
 .badge{display:inline-flex;align-items:center;gap:8px;background:#ecfdf3;color:var(--ok);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
 .hero h1{font-size:clamp(34px,6vw,56px);line-height:1.08;letter-spacing:-.03em;margin:18px 0 12px}
+.demo{margin:28px 0 8px}
+.demo video{width:100%;max-width:880px;display:block;border-radius:14px;border:1px solid var(--line);background:#000}
+.demo figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:880px}
 .hero h1 .grad{background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .role{font-size:clamp(17px,2.4vw,21px);color:var(--muted);margin:0 0 18px;max-width:760px}
 .hero p.lead{max-width:720px;font-size:17px;margin:0 0 28px}
@@ -195,8 +198,16 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
     <div class="cta">
       <a class="btn btn-primary" href="https://punchpilot.streamlit.app" target="_blank" rel="noopener">Try the live demo ↗</a>
       <a class="btn btn-ghost" href="https://github.com/archiesrakhi87-art/punchpilot" target="_blank" rel="noopener">View the code ↗</a>
+      <a class="btn btn-ghost" href="#demo">Watch the 80-second demo</a>
       <a class="btn btn-ghost" href="#run">Run it yourself</a>
     </div>
+    <figure class="demo" id="demo">
+      <video controls preload="metadata" playsinline poster="assets/punchpilot-demo-poster.jpg" aria-label="80-second demo of PunchPilot's web app, narrated by Archna">
+        <source src="assets/punchpilot-demo.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="assets/punchpilot-demo.mp4">Download the demo (MP4, 3.4 MB)</a>.
+      </video>
+      <figcaption>An 80-second walkthrough of the live web app, narrated by me: a live run on Groq, the manager's approval, the audit log and the red-team results.</figcaption>
+    </figure>
     <div class="stats" aria-label="Results">
       <div class="stat"><b>120/120</b><span>planted timesheet errors found, 0 false flags</span></div>
       <div class="stat"><b>40/40</b><span>shift swap decisions correct</span></div>
