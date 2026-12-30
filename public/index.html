@@ -233,7 +233,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
             <li><b>Jira and n8n:</b> reads tickets, checks each one against the data, and replies only after a manager approves. Both Jira workflows ran end to end in my own n8n, with the manager's approval by Gmail.</li>
             <li><b>Red team:</b> 59 attacks I wrote and 22 normal requests. With the live guard models on Groq it caught 51 of 59 and wrongly blocked 1 of 22, up from 33 of 59 with the fixed checks alone. In the worst case, a model that obeys every planted note, 0 of 8 wrong approvals reached the queue.</li>
             <li><b>Web app:</b> a Streamlit page that replays recorded runs, labelled with the model that made each one, and lets you approve or reject the suggested changes as the manager. Live runs on Groq are capped per day.</li>
-            <li><b>Docker and CI:</b> one image for the server, the agent and n8n, with 481 tests on every push and a one-click live red-team run in GitHub Actions.</li>
+            <li><b>Docker and CI:</b> one image for the server, the agent and n8n, with 515 tests on every push and a one-click live red-team run in GitHub Actions.</li>
           </ul>
           <div class="tech"><span>Python</span><span>MCP Python SDK</span><span>LangGraph</span><span>Pydantic</span><span>Groq</span><span>n8n</span><span>Jira</span><span>Docker</span><span>GitHub Actions</span><span>pytest</span><span>Streamlit</span></div>
           <div class="links">
