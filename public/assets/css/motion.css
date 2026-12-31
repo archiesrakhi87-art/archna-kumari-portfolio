@@ -1,0 +1,84 @@
+/* Motion. Content is visible by default; every "before" state lives inside
+   the guards below, so reduced motion, older browsers and no-JS see the
+   finished page. */
+
+@media (prefers-reduced-motion: no-preference){
+  /* M9: page-to-page cross-fade, PunchPilot title morph */
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:220ms}
+  ::view-transition-group(pp-title){animation-duration:420ms;animation-timing-function:var(--ease-in-out)}
+
+  /* M1: one hero entrance, staggered; the H1 stays visible (LCP) */
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  .hero .badge,.hero .role,.hero .lead,.hero .cta,.hero .minor-links,.hero-media,
+  .cs-hero .back,.cs-hero .eyebrow,.cs-hero .role,.cs-hero .cta,.cs-hero .demo{animation:rise 560ms var(--ease-out) both}
+  .hero .badge{animation-delay:0ms}
+  .hero h1 .grad,.cs-hero h1 .grad{display:inline-block;animation:wipe 700ms var(--ease-out) 140ms both}
+  .hero .role,.cs-hero .role{animation-delay:210ms}
+  .hero .lead{animation-delay:280ms}
+  .hero .cta,.cs-hero .cta{animation-delay:350ms}
+  .hero .minor-links{animation-delay:420ms}
+  .hero-media,.cs-hero .demo{animation-delay:420ms}
+
+  /* M2: the aurora drifts slowly; the only loop on the page */
+  @keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(8%,10%) scale(1.12)}}
+  @keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-10%,8%) scale(.92)}}
+  @keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-6%,-8%) scale(1.08)}}
+  .aurora .a1{animation:drift1 32s var(--ease-in-out) infinite}
+  .aurora .a2{animation:drift2 38s var(--ease-in-out) infinite}
+  .aurora .a3{animation:drift3 28s var(--ease-in-out) infinite}
+
+  /* M8: hover polish handled by transitions in base.css */
+}
+
+@media (prefers-reduced-motion: no-preference){
+  @supports (animation-timeline: view()){
+    /* M3: scroll reveals */
+    @keyframes reveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+    .tile,.wf-card,.card,.tl,.cert,.lesson,.services,.cmd,.facts li,section h2,section .sub{
+      animation:reveal linear both;
+      animation-duration:1ms;
+      animation-timeline:view();
+      animation-range:entry 0% cover 28%;
+    }
+
+    /* M5: pipeline nodes light up one by one */
+    @keyframes lightnode{from{border-color:var(--line);color:var(--muted);box-shadow:none}to{}}
+    @keyframes fadeArrow{from{opacity:.15;transform:translateX(-4px)}to{opacity:1;transform:none}}
+    .flow .node{
+      animation:lightnode linear both;animation-duration:1ms;animation-timeline:view();
+      animation-range:entry calc(10% + var(--i,0) * 5%) cover calc(30% + var(--i,0) * 5%);
+    }
+    .flow .arrow{
+      animation:fadeArrow linear both;animation-duration:1ms;animation-timeline:view();
+      animation-range:entry calc(10% + var(--i,0) * 5%) cover calc(30% + var(--i,0) * 5%);
+    }
+    @keyframes drawX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .svc-link i{animation:drawX linear both;animation-duration:1ms;animation-timeline:view();animation-range:entry 20% cover 45%}
+
+    /* M6: timeline line draws as you scroll */
+    @keyframes drawY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+    .timeline::after{animation:drawY linear both;animation-duration:1ms;animation-timeline:view();animation-range:entry 30% exit 60%}
+
+    /* M7: case-study reading progress */
+    @keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .progress{animation:progress linear both;animation-duration:1ms;animation-timeline:scroll(root)}
+  }
+}
+
+/* Pause toggle in the header */
+html[data-motion="paused"] *,html[data-motion="paused"] *::before,html[data-motion="paused"] *::after{animation-play-state:paused!important}
+/* a paused page should also show finished reveals, not half-faded ones */
+html[data-motion="paused"] .tile,html[data-motion="paused"] .wf-card,html[data-motion="paused"] .card,html[data-motion="paused"] .tl,
+html[data-motion="paused"] .cert,html[data-motion="paused"] .lesson,html[data-motion="paused"] .services,html[data-motion="paused"] .cmd,
+html[data-motion="paused"] .facts li,html[data-motion="paused"] section h2,html[data-motion="paused"] section .sub,
+html[data-motion="paused"] .flow .node,html[data-motion="paused"] .flow .arrow,html[data-motion="paused"] .svc-link i,
+html[data-motion="paused"] .timeline::after,
+html[data-motion="paused"] .hero *,html[data-motion="paused"] .cs-hero *{animation:none!important}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:1ms!important}
+  .tile:hover,.tile:focus-within,.card:hover,.btn:hover{transform:none}
+}

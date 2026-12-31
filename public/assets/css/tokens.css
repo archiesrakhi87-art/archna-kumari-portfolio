@@ -1,0 +1,44 @@
+/* Design tokens: "Night shift control room".
+   Every old custom property name is kept (the AskArchna widget reads
+   --brand, --brand-soft, --surface, --ink, --muted and --line). */
+
+@font-face{font-family:"Bricolage Grotesque";src:url("../fonts/bricolage-grotesque-latin.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url("../fonts/ibm-plex-sans-latin.woff2") format("woff2");font-weight:100 700;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("../fonts/jetbrains-mono-latin.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+
+:root{
+  color-scheme:dark;
+  /* colour */
+  --bg:#0B0F14;          /* page */
+  --bg-2:#0F151C;        /* alternate band */
+  --surface:#131A23;     /* cards */
+  --surface-2:#1A2330;   /* raised cards, code */
+  --ink:#E8EEF4;         /* main text        16.4:1 on --bg */
+  --muted:#A3B0BE;       /* secondary text    7.9:1 on --surface */
+  --line:#2A3646;        /* decorative hairlines */
+  --line-strong:#62738A; /* control borders   3.6:1 on --surface */
+  --brand:#4FE3C1;       /* aqua             10.9:1 on --surface */
+  --on-brand:#062A22;    /* text on aqua/amber fills (9.6:1 / 8.8:1) */
+  --brand-2:#FFB547;     /* amber */
+  --brand-soft:#10302B;  /* aqua-tinted surface */
+  --accent:#FFB547;      /* "in progress" */
+  --ok:#6EE7A0;          /* "Live" / passed */
+  --warn-soft:#FF8FA3;
+  --focus:#FFD27A;
+  --pill-brand:#1B3639; --pill-amber:#2E2A1F; --pill-ok:#1C3329;
+
+  /* type */
+  --font-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  /* shape and depth */
+  --radius:16px;
+  --radius-lg:24px;
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 24px 48px -24px rgba(0,0,0,.65);
+  --glow:0 0 0 1px rgba(79,227,193,.35),0 16px 48px -16px rgba(79,227,193,.28);
+
+  /* motion */
+  --dur-fast:150ms; --dur:240ms; --dur-slow:600ms;
+  --ease-out:cubic-bezier(.2,.8,.2,1); --ease-in-out:cubic-bezier(.65,0,.35,1);
+}

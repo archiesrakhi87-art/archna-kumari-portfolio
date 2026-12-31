@@ -8,144 +8,14 @@
 <meta property="og:title" content="Archna Kumari | AI Automation & Generative AI Developer">
 <meta property="og:description" content="AI agents with guardrails and human approval, live RAG chat and voice, and a RAG evaluation harness. Ex-Kronos/UKG consultant, Dell Boomi certified.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234338ca'/><text x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='white' text-anchor='middle'>AK</text></svg>">
-<style>
-:root{
-  --bg:#fbfaf8; --surface:#ffffff; --ink:#1c1b22; --muted:#5d5a66; --line:#e7e4ee;
-  --brand:#4338ca; --brand-2:#7c3aed; --brand-soft:#eef0ff; --accent:#ea580c; --ok:#15803d;
-  --radius:16px; --shadow:0 1px 2px rgba(20,16,40,.04),0 8px 24px rgba(20,16,40,.06);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
-a{color:var(--brand);text-decoration:none}
-a:hover{text-decoration:underline}
-img{max-width:100%;display:block}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
-
-/* nav */
-header.nav{position:sticky;top:0;z-index:5;background:rgba(251,250,248,.9);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-.logo{font-weight:700;color:var(--ink);letter-spacing:-.01em}
-.logo span{color:var(--brand)}
-.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
-.nav ul a{color:var(--muted)}
-.nav ul a:hover{color:var(--ink);text-decoration:none}
-@media (max-width:720px){.nav ul{display:none}}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid transparent;transition:transform .15s ease,box-shadow .15s ease}
-.btn:hover{text-decoration:none;transform:translateY(-1px)}
-.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(67,56,202,.25)}
-.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
-.btn svg{width:18px;height:18px}
-
-/* hero */
-.hero{padding:72px 0 48px}
-.badge{display:inline-flex;align-items:center;gap:8px;background:#ecfdf3;color:var(--ok);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px}
-.badge i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
-.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.08;letter-spacing:-.03em;margin:18px 0 12px}
-.hero h1 .grad{background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .role{font-size:clamp(17px,2.4vw,21px);color:var(--muted);margin:0 0 18px;max-width:760px}
-.hero p.lead{max-width:720px;font-size:17px;margin:0 0 28px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.intro{margin:36px 0 0;max-width:880px}
-.intro figcaption{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
-.intro figcaption b{font-size:18px}
-.intro figcaption span{color:var(--muted);font-size:15px}
-.intro video{width:100%;display:block;border-radius:14px;border:1px solid var(--line);background:#000}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-.stat b{display:block;font-size:26px;letter-spacing:-.02em}
-.stat span{color:var(--muted);font-size:14px}
-@media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.hero{padding-top:44px}}
-
-/* sections */
-section{padding:56px 0}
-.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;color:var(--brand)}
-h2{font-size:clamp(26px,4vw,34px);letter-spacing:-.02em;margin:6px 0 10px;line-height:1.2}
-.sub{color:var(--muted);max-width:680px;margin:0 0 32px}
-
-/* projects */
-.project{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);margin-bottom:24px}
-.project.rev .media{order:2}
-@media (max-width:860px){.project,.project.rev{grid-template-columns:1fr}.project.rev .media{order:0}}
-.media{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#f4f3f8;align-self:start}
-.media img{width:100%;height:auto}
-.tagline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
-.pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand)}
-.pill.live{background:#ecfdf3;color:var(--ok)}
-.pill.wip{background:#fff4ed;color:var(--accent)}
-.project h3{font-size:22px;margin:4px 0 6px;letter-spacing:-.01em}
-.project p.what{color:var(--muted);margin:0 0 12px}
-.project ul{margin:0 0 14px;padding-left:18px}
-.project li{margin:5px 0}
-.tech{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
-.tech span{font-size:12.5px;padding:3px 9px;border:1px solid var(--line);border-radius:8px;color:var(--muted);background:#fcfcfd}
-.links{display:flex;flex-wrap:wrap;gap:10px}
-.links a{font-weight:600;font-size:14.5px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);color:var(--ink);background:#fff}
-.links a:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
-
-/* diagram visuals */
-.diagram{padding:22px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:#2b2840;background:linear-gradient(180deg,#f7f6ff,#f1f0fb)}
-.flow{display:flex;flex-direction:column;gap:8px}
-.flow .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.node{background:#fff;border:1px solid #d9d6f2;border-radius:10px;padding:7px 10px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
-.node.hl{border-color:var(--brand);color:var(--brand);font-weight:700}
-.node.ok{border-color:#9bd7b0;color:var(--ok)}
-.arrow{color:#8b87ad}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.metrics div{background:#fff;border:1px solid #d9d6f2;border-radius:10px;padding:10px;text-align:center}
-.metrics b{display:block;font-size:18px;color:var(--brand);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-.metrics span{font-size:11.5px;color:var(--muted)}
-.cap{font-size:12px;color:var(--muted);margin-top:12px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-.reel{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
-.phone{aspect-ratio:9/16;border-radius:16px;background:linear-gradient(160deg,#7c2d12,#ea580c 55%,#fbbf24);padding:10px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:0 8px 20px rgba(124,45,18,.3)}
-.phone .scroll{background:#fff7ed;color:#7c2d12;border-radius:8px;padding:8px 6px;font-size:10px;text-align:center;line-height:1.35}
-.phone small{font-size:9px;opacity:.9;margin-top:6px}
-
-/* coming next */
-.next{background:linear-gradient(135deg,#1e1b4b,#4338ca);color:#fff;border-radius:22px;padding:28px;display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
-.next h3{margin:6px 0 8px;font-size:22px}
-.next p{margin:0;color:#dcdcff}
-.next .stack{display:flex;flex-wrap:wrap;gap:8px}
-.next .stack span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:5px 10px;border-radius:8px;font-size:13px}
-@media (max-width:760px){.next{grid-template-columns:1fr}}
-
-/* skills */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media (max-width:860px){.grid3{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-.card h4{margin:0 0 10px;font-size:16px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{font-size:13px;padding:4px 10px;border-radius:999px;background:#f4f3f8}
-.note{font-size:13.5px;color:var(--muted);margin-top:14px}
-
-/* timeline */
-.timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:22px}
-.tl{position:relative;margin-bottom:26px}
-.tl::before{content:"";position:absolute;left:-30px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--brand);border:3px solid var(--bg)}
-.tl .when{font-size:13px;color:var(--muted);font-weight:600}
-.tl h4{margin:2px 0 4px;font-size:17px}
-.tl p{margin:0;color:var(--muted)}
-
-/* certs */
-.certs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media (max-width:720px){.certs{grid-template-columns:1fr}}
-.cert{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-.cert .ic{flex:0 0 40px;height:40px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:14px}
-.cert b{display:block}
-.cert span{color:var(--muted);font-size:14px}
-
-/* contact */
-.contact{text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:44px 24px;box-shadow:var(--shadow)}
-.contact .cta{justify-content:center;margin-top:20px}
-.reach{font-size:18px;font-weight:600;margin:18px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
-:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px;border-radius:6px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-</style>
+<meta name="theme-color" content="#0B0F14">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230B0F14'/><text x='32' y='42' font-family='Arial' font-size='28' font-weight='700' fill='%234FE3C1' text-anchor='middle'>AK</text></svg>">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/motion.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="assets/js/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
@@ -153,62 +23,91 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top">Archna <span>Kumari</span></a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#certifications">Certifications</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+    <div class="nav-right">
+      <nav aria-label="Main" id="main-nav">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#automations">Automations</a></li>
+          <li><a href="#docker">Docker</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="icon-btn motion-btn" type="button" aria-pressed="false" aria-label="Pause motion">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="when-running" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="when-paused" d="M8 5v14l11-7z"/></svg>
+        <span class="lbl" aria-hidden="true"><span class="when-running">Pause motion</span><span class="when-paused">Play motion</span></span>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+    </div>
   </div>
 </header>
 
 <main id="top">
   <!-- HERO -->
-  <div class="wrap hero">
-    <span class="badge"><i></i> Available immediately · Chennai · Open to remote</span>
-    <h1>I build AI agents<br><span class="grad">for real business systems.</span></h1>
-    <p class="role">AI Automation &amp; GenAI Developer · AI agents (MCP, LangGraph, n8n) · RAG · Ex-Kronos/UKG consultant · Dell Boomi certified</p>
-    <p class="lead">My agents connect to workforce, HR and integration systems, with guardrails, human approval and tests. PunchPilot is an MCP server and LangGraph agent that audits timesheets and changes nothing until a manager approves. AskArchna, the chat and voice assistant on this page, answers from my work with sources. Before GenAI I configured Kronos workforce systems as a consultant, and before that I taught science for six years, so I can explain technical systems clearly to the people who use them.</p>
-    <div class="cta">
-      <a class="btn btn-primary" href="#punchpilot">See PunchPilot</a>
-      <a class="btn btn-ghost" href="#askarchna" data-askarchna-open>Talk to AskArchna</a>
-      <a class="btn btn-ghost" href="assets/Archna_Kumari_Resume.pdf" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-        Download resume
-      </a>
-      <a class="btn btn-ghost" href="https://github.com/archiesrakhi87-art" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/archna-kumari-414724288" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
+  <div class="hero-band">
+    <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+    <div class="wrap">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="badge"><i></i> Available immediately · Chennai · Open to remote</span>
+          <h1>I build AI agents<br><span class="grad">for real business systems.</span></h1>
+          <p class="role">AI Automation &amp; GenAI Developer · AI agents (MCP, LangGraph, n8n) · RAG · Ex-Kronos/UKG consultant · Dell Boomi certified</p>
+          <p class="lead">My agents connect to workforce, HR and integration systems, with guardrails, human approval and tests. PunchPilot is an MCP server and LangGraph agent that audits timesheets and changes nothing until a manager approves. AskArchna, the chat and voice assistant on this page, answers from my work with sources. Before GenAI I configured Kronos workforce systems as a consultant, and before that I taught science for six years, so I can explain technical systems clearly to the people who use them.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#punchpilot">See PunchPilot</a>
+            <a class="btn btn-ghost" href="#askarchna" data-askarchna-open>Talk to AskArchna</a>
+          </div>
+          <div class="minor-links">
+            <a href="assets/Archna_Kumari_Resume.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+              Download resume
+            </a>
+            <a href="https://github.com/archiesrakhi87-art" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/archna-kumari-414724288" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
 
-    <figure class="intro" id="intro">
-      <figcaption><b>Meet Archna in 3 minutes</b><span>Who I am, what I build and how I work, in my own words.</span></figcaption>
-      <video controls preload="metadata" playsinline poster="assets/archna-intro-poster.jpg" aria-label="Archna Kumari introduces herself and her work, with captions">
-        <source src="assets/archna-intro.mp4" type="video/mp4">
-        Your browser can't play this video. <a href="assets/archna-intro.mp4">Download it (MP4, 27 MB)</a>.
-      </video>
-    </figure>
+        <figure class="intro hero-media" id="intro">
+          <figcaption><b>Meet Archna in 3 minutes</b><span>Who I am, what I build and how I work, in my own words.</span></figcaption>
+          <div class="frame">
+            <video controls preload="metadata" playsinline poster="assets/archna-intro-poster.jpg" aria-label="Archna Kumari introduces herself and her work, with captions">
+              <source src="assets/archna-intro.mp4" type="video/mp4">
+              Your browser can't play this video. <a href="assets/archna-intro.mp4">Download it (MP4, 27 MB)</a>.
+            </video>
+          </div>
+        </figure>
+      </div>
 
-    <div class="stats" aria-label="Highlights">
-      <div class="stat"><b>120/120</b><span>planted timesheet errors found by PunchPilot, 0 false flags</span></div>
-      <div class="stat"><b>0.97</b><span>hit@4 retrieval in AskArchna, on 32 labelled questions</span></div>
-      <div class="stat"><b>4</b><span>apps you can open live (one still in progress)</span></div>
-      <div class="stat"><b>3</b><span>Dell Boomi certifications</span></div>
+      <div class="stats" aria-label="Highlights">
+        <div class="stat"><b data-count>120/120</b><span>planted timesheet errors found by PunchPilot, 0 false flags</span></div>
+        <div class="stat"><b data-count>0.97</b><span>hit@4 retrieval in AskArchna, on 32 labelled questions</span></div>
+        <div class="stat"><b data-count>4</b><span>apps you can open live (one still in progress)</span></div>
+        <div class="stat"><b data-count>3</b><span>Dell Boomi certifications</span></div>
+      </div>
     </div>
   </div>
 
   <!-- PROJECTS -->
-  <section id="projects">
+  <section id="projects" class="band">
     <div class="wrap">
       <div class="eyebrow">Projects</div>
       <h2>Things I have built and shipped</h2>
       <p class="sub">Three flagship projects first, then more work. Each one is real and running or reproducible, and links go to the live app or the code.</p>
 
+      <div class="bento">
       <!-- PunchPilot -->
-      <article class="project" id="punchpilot">
-        <div class="media diagram" role="img" aria-label="PunchPilot flow: a request passes an input guard, the LangGraph agent calls read-only MCP tools, drafts a typed report, an output check drops unsupported claims, fixes become pending rows, and only a manager can approve them">
+      <article class="tile w4 flag" id="punchpilot">
+        <div class="tile-head">
+          <div class="tagline"><span class="pill">AI agent · MCP</span><span class="pill">Guardrails · Human approval</span></div>
+          <h3 style="view-transition-name:pp-title">PunchPilot: workforce AI agent with an MCP server and manager approval</h3>
+          <p class="what">Audits timesheets and shift swaps the way a payroll team would, and suggests fixes that change nothing until a manager approves them. It builds on my Kronos/UKG work.</p>
+        </div>
+        <div class="diagram" role="img" aria-label="PunchPilot flow: a request passes an input guard, the LangGraph agent calls read-only MCP tools, drafts a typed report, an output check drops unsupported claims, fixes become pending rows, and only a manager can approve them">
           <div class="flow">
             <div class="row"><span class="node">request</span><span class="arrow">→</span><span class="node ok">input guard</span><span class="arrow">→</span><span class="node hl">LangGraph agent</span></div>
             <div class="row"><span class="arrow">→</span><span class="node hl">wfm-mcp: 5 read tools</span><span class="arrow">→</span><span class="node">typed report</span></div>
@@ -216,16 +115,20 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
             <div class="row"><span class="arrow">→</span><span class="node ok">manager approves</span><span class="node">audit log</span></div>
           </div>
           <div class="metrics">
-            <div><b>120/120</b><span>planted errors found</span></div>
+            <div><b data-count>120/120</b><span>planted errors found</span></div>
             <div><b>0</b><span>false flags</span></div>
-            <div><b>40/40</b><span>swap decisions correct</span></div>
+            <div><b data-count>40/40</b><span>swap decisions correct</span></div>
           </div>
           <div class="cap">All data is synthetic. The rule engine is scored against an answer key in CI. With the live guard models on Groq, the red team caught 51 of 59 attacks (29 Dec).</div>
         </div>
-        <div>
-          <div class="tagline"><span class="pill">AI agent · MCP</span><span class="pill">Guardrails · Human approval</span></div>
-          <h3>PunchPilot: workforce AI agent with an MCP server and manager approval</h3>
-          <p class="what">Audits timesheets and shift swaps the way a payroll team would, and suggests fixes that change nothing until a manager approves them. It builds on my Kronos/UKG work.</p>
+        <div class="links">
+          <a class="go" href="https://punchpilot.streamlit.app" target="_blank" rel="noopener">Try the live demo ↗</a>
+          <a href="punchpilot.html#demo">Watch the 80-second demo</a>
+          <a href="punchpilot.html">Read the case study</a>
+          <a href="https://github.com/archiesrakhi87-art/punchpilot" target="_blank" rel="noopener">View code and results ↗</a>
+        </div>
+        <details class="more">
+          <summary>More details</summary>
           <ul>
             <li><b>wfm-mcp:</b> my own MCP server with five read-only tools and typed inputs and outputs. It has no approve tool, so the model can never approve its own changes.</li>
             <li><b>LangGraph agent:</b> plan, tools, draft, propose and an approval pause. Each suggested fix becomes a pending row with before and after rule checks, who proposed it and who decided.</li>
@@ -236,18 +139,17 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
             <li><b>Docker and CI:</b> one image for the server, the agent and n8n, with 515 tests on every push and a one-click live red-team run in GitHub Actions.</li>
           </ul>
           <div class="tech"><span>Python</span><span>MCP Python SDK</span><span>LangGraph</span><span>Pydantic</span><span>Groq</span><span>n8n</span><span>Jira</span><span>Docker</span><span>GitHub Actions</span><span>pytest</span><span>Streamlit</span></div>
-          <div class="links">
-            <a href="https://punchpilot.streamlit.app" target="_blank" rel="noopener">Try the live demo ↗</a>
-            <a href="punchpilot.html#demo">Watch the 80-second demo</a>
-            <a href="punchpilot.html">Read the case study</a>
-            <a href="https://github.com/archiesrakhi87-art/punchpilot" target="_blank" rel="noopener">View code and results ↗</a>
-          </div>
-        </div>
+        </details>
       </article>
 
       <!-- AskArchna -->
-      <article class="project rev">
-        <div class="media diagram" role="img" aria-label="AskArchna pipeline: a question is rewritten with the chat history, matched against each app's knowledge in a pgvector store, answered by an LLM with citations, and the exchange is saved to memory">
+      <article class="tile">
+        <div class="tile-head">
+          <div class="tagline"><span class="pill live">Live</span><span class="pill">RAG · LangChain</span></div>
+          <h3>AskArchna: RAG assistant for my portfolio, SpendZen and UrbanrisePro</h3>
+          <p class="what">The chat button in the corner of this page. Ask it about my work by typing or out loud, and it answers from this site's content, with sources.</p>
+        </div>
+        <div class="diagram" role="img" aria-label="AskArchna pipeline: a question is rewritten with the chat history, matched against each app's knowledge in a pgvector store, answered by an LLM with citations, and the exchange is saved to memory">
           <div class="flow">
             <div class="row"><span class="node">3 knowledge bases</span><span class="arrow">→</span><span class="node">heading-aware chunks</span><span class="arrow">→</span><span class="node hl">pgvector</span></div>
             <div class="row"><span class="arrow">→</span><span class="node">rewrite follow-up</span><span class="arrow">→</span><span class="node">retrieve per app</span></div>
@@ -255,16 +157,17 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
             <div class="row"><span class="arrow">→</span><span class="node ok">citations checked</span><span class="node ok">chat memory saved</span></div>
           </div>
           <div class="metrics">
-            <div><b>0.97</b><span>hit@4 retrieval</span></div>
-            <div><b>32</b><span>labelled eval questions</span></div>
-            <div><b>3</b><span>apps it answers for</span></div>
+            <div><b data-count>0.97</b><span>hit@4 retrieval</span></div>
+            <div><b data-count>32</b><span>labelled eval questions</span></div>
+            <div><b data-count>3</b><span>apps it answers for</span></div>
           </div>
           <div class="cap">Hybrid word-and-meaning search, up from 0.94 with word matching alone. Measured in CI on every push.</div>
         </div>
-        <div>
-          <div class="tagline"><span class="pill live">Live</span><span class="pill">RAG · LangChain</span></div>
-          <h3>AskArchna: RAG assistant for my portfolio, SpendZen and UrbanrisePro</h3>
-          <p class="what">The chat button in the corner of this page. Ask it about my work by typing or out loud, and it answers from this site's content, with sources.</p>
+        <div class="links">
+          <a class="go" href="#askarchna" data-askarchna-open>Try it now</a>
+        </div>
+        <details class="more">
+          <summary>More details</summary>
           <ul>
             <li>A LangGraph StateGraph (condense, retrieve, generate, remember) with chat memory in a Postgres checkpointer and long-term memory per session.</li>
             <li>Embeddings in a PostgreSQL + pgvector store on Supabase, filtered per app, rebuilt automatically when the content changes.</li>
@@ -273,15 +176,17 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
             <li>Voice mode: Whisper on Groq turns a spoken question into text, the same graph answers it in the same chat session, and the answer is read aloud.</li>
           </ul>
           <div class="tech"><span>Python</span><span>LangChain</span><span>LangGraph</span><span>pgvector</span><span>Supabase</span><span>FastAPI</span><span>Groq</span><span>Whisper</span><span>Vercel</span><span>GitHub Actions</span></div>
-          <div class="links">
-            <a href="#askarchna" data-askarchna-open>Try it now</a>
-          </div>
-        </div>
+        </details>
       </article>
 
       <!-- DocQA -->
-      <article class="project">
-        <div class="media diagram" role="img" aria-label="DocQA pipeline: documents are chunked, searched with BM25 and dense retrieval, fused, answered by Claude with citations, then citations are validated; an LLM judge for answers is built, with results still pending">
+      <article class="tile w3">
+        <div class="tile-head">
+          <div class="tagline"><span class="pill">RAG · Evaluation</span><span class="pill">Python</span></div>
+          <h3>DocQA: citation-grounded RAG with an evaluation harness</h3>
+          <p class="what">Ask questions about the FastAPI docs and get answers that cite the exact passages they came from. The point is the measurement, not the chat box.</p>
+        </div>
+        <div class="diagram" role="img" aria-label="DocQA pipeline: documents are chunked, searched with BM25 and dense retrieval, fused, answered by Claude with citations, then citations are validated; an LLM judge for answers is built, with results still pending">
           <div class="flow">
             <div class="row"><span class="node">61 FastAPI docs</span><span class="arrow">→</span><span class="node">heading-aware chunks</span></div>
             <div class="row"><span class="arrow">→</span><span class="node">BM25</span><span class="node">dense</span><span class="arrow">→</span><span class="node hl">RRF fusion</span><span class="arrow">→</span><span class="node">rerank</span></div>
@@ -289,37 +194,72 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
             <div class="row"><span class="arrow">→</span><span class="node ok">citations validated</span><span class="node">LLM judge (results pending)</span></div>
           </div>
           <div class="metrics">
-            <div><b>735</b><span>chunks indexed</span></div>
-            <div><b>0.75</b><span>recall@10 (BM25)</span></div>
-            <div><b>18</b><span>offline tests</span></div>
+            <div><b data-count>735</b><span>chunks indexed</span></div>
+            <div><b data-count>0.75</b><span>recall@10 (BM25)</span></div>
+            <div><b data-count>18</b><span>offline tests</span></div>
           </div>
           <div class="cap">Measured on 36 labelled questions. Hybrid did not beat BM25 with the offline embedder, and the README says so.</div>
         </div>
-        <div>
-          <div class="tagline"><span class="pill">RAG · Evaluation</span><span class="pill">Python</span></div>
-          <h3>DocQA: citation-grounded RAG with an evaluation harness</h3>
-          <p class="what">Ask questions about the FastAPI docs and get answers that cite the exact passages they came from. The point is the measurement, not the chat box.</p>
+        <div class="links">
+          <a href="https://github.com/archiesrakhi87-art/DocQA" target="_blank" rel="noopener">View code and results ↗</a>
+        </div>
+        <details class="more">
+          <summary>More details</summary>
           <ul>
             <li>Heading-aware chunking, BM25 and dense retrieval fused with Reciprocal Rank Fusion, and an optional cross-encoder or Claude reranker (built and unit-tested, not measured yet).</li>
             <li>Code checks every citation, flags invented sources and declines questions the docs can't answer.</li>
             <li>Scores retrieval with recall@k, MRR and nDCG on 36 labelled questions. An LLM-judge harness for answer correctness and faithfulness is built; answer-level results are pending.</li>
           </ul>
           <div class="tech"><span>Python</span><span>Claude API</span><span>BM25</span><span>Embeddings</span><span>RRF</span><span>LLM-judge harness</span><span>pytest</span></div>
-          <div class="links">
-            <a href="https://github.com/archiesrakhi87-art/DocQA" target="_blank" rel="noopener">View code and results ↗</a>
-          </div>
+        </details>
+      </article>
+
+      <!-- n8n workflows -->
+      <article class="tile w3">
+        <div class="tile-head">
+          <div class="tagline"><span class="pill">AI automation</span><span class="pill">Integration</span></div>
+          <h3>n8n AI and integration workflows</h3>
+          <p class="what">Smaller automations that each solve one job end to end.</p>
         </div>
+        <div class="diagram">
+          <div class="flow">
+            <div class="row"><span class="node">Sheet row</span><span class="arrow">→</span><span class="node hl">GPT-4o-mini prompt</span><span class="arrow">→</span><span class="node">Replicate (Kling)</span><span class="arrow">→</span><span class="node ok">video URL</span></div>
+            <div class="row"><span class="node">Drive PDF</span><span class="arrow">→</span><span class="node">extract text</span><span class="arrow">→</span><span class="node hl">OpenAI embeddings</span><span class="arrow">→</span><span class="node ok">Supabase vectors</span></div>
+            <div class="row"><span class="node">Chat</span><span class="arrow">→</span><span class="node hl">Claude agent + JSON parser</span><span class="arrow">→</span><span class="node ok">YouTube chapters</span></div>
+            <div class="row"><span class="node">Job boards</span><span class="arrow">→</span><span class="node hl">resume match score</span><span class="arrow">→</span><span class="node ok">Sheet + daily email</span></div>
+          </div>
+          <div class="cap">Workflow exports available on request.</div>
+        </div>
+        <div class="links">
+          <a href="#automations">See PunchPilot's n8n workflows</a>
+        </div>
+        <details class="more">
+          <summary>More details</summary>
+          <ul>
+            <li><b>AI video pipeline:</b> a new sheet row has GPT-4o-mini write a video prompt, calls the Replicate (Kling) API, waits for the render and writes the link back.</li>
+            <li><b>Embeddings pipeline:</b> turns a PDF FAQ from Google Drive into OpenAI embeddings stored in a Supabase vector store.</li>
+            <li><b>YouTube chapter generator:</b> a Claude agent with a structured JSON output parser builds chapter timestamps from captions and updates the video through the YouTube API.</li>
+            <li><b>Daily job-search workflow:</b> self-hosted, scores new job posts against my resume, logs matches to a Google Sheet and emails a daily report, all within free-tier limits.</li>
+            <li><b>Form-to-Slack alerts</b> with conditional routing.</li>
+          </ul>
+          <div class="tech"><span>n8n</span><span>OpenAI</span><span>Claude</span><span>Replicate</span><span>Supabase</span><span>Google APIs</span><span>Slack</span></div>
+        </details>
       </article>
 
       <!-- SpendZen -->
-      <article class="project rev">
-        <div class="media">
-          <img src="assets/spendzen.webp" width="1000" height="482" alt="SpendZen landing page: track every subscription and renewal without linking your bank" loading="lazy">
-        </div>
-        <div>
+      <article class="tile">
+        <div class="shot"><img src="assets/spendzen.webp" width="1000" height="482" alt="SpendZen landing page: track every subscription and renewal without linking your bank" loading="lazy"></div>
+        <div class="tile-head">
           <div class="tagline"><span class="pill live">Live</span><span class="pill">GenAI · Full stack</span></div>
           <h3>SpendZen: AI-powered subscription spend manager</h3>
           <p class="what">A web app that lets businesses and households track recurring spend without linking a bank account.</p>
+        </div>
+        <div class="links">
+          <a href="https://spend-zen.live/" target="_blank" rel="noopener">Open live app ↗</a>
+          <a href="https://github.com/archiesrakhi87-art/spend-zen-control-629c8732" target="_blank" rel="noopener">View code ↗</a>
+        </div>
+        <details class="more">
+          <summary>More details</summary>
           <ul>
             <li><b>AI receipt import:</b> Gemini pulls vendor, cost, billing cycle and renewal date out of emails, using structured function-calling output with a confidence score.</li>
             <li>Eight user roles enforced with Postgres row-level security, plus an approval workflow, audit log and plan-based billing with Paddle webhook sync.</li>
@@ -327,22 +267,22 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
             <li>A two-workflow n8n marketing pipeline: GPT writes ad concepts and a 5-scene script, JSON2Video renders the video, and a Google Sheets approval step posts it to LinkedIn through the REST API.</li>
           </ul>
           <div class="tech"><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Supabase</span><span>Postgres RLS</span><span>Gemini API</span><span>n8n</span><span>Vercel</span></div>
-          <div class="links">
-            <a href="https://spend-zen.live/" target="_blank" rel="noopener">Open live app ↗</a>
-            <a href="https://github.com/archiesrakhi87-art/spend-zen-control-629c8732" target="_blank" rel="noopener">View code ↗</a>
-          </div>
-        </div>
+        </details>
       </article>
 
       <!-- HireAI -->
-      <article class="project">
-        <div class="media">
-          <img src="assets/hireai.webp" width="1000" height="454" alt="HireAI landing page: hire with confidence, powered by AI, with resume summary, AI match score and interview question features" loading="lazy">
-        </div>
-        <div>
+      <article class="tile">
+        <div class="shot"><img src="assets/hireai.webp" width="1000" height="454" alt="HireAI landing page: hire with confidence, powered by AI, with resume summary, AI match score and interview question features" loading="lazy"></div>
+        <div class="tile-head">
           <div class="tagline"><span class="pill live">Live</span><span class="pill">GenAI · HR tech</span></div>
           <h3>HireAI: AI hiring and candidate screening</h3>
           <p class="what">Turns job applications into structured hiring decisions, so recruiters can screen candidates faster and more consistently.</p>
+        </div>
+        <div class="links">
+          <a href="https://talent-tuner-74.lovable.app/" target="_blank" rel="noopener">Open live app ↗</a>
+        </div>
+        <details class="more">
+          <summary>More details</summary>
           <ul>
             <li><b>Resume summary:</b> AI pulls out each candidate's experience, skills and fit in seconds.</li>
             <li><b>AI match score:</b> a 0 to 100 score with strengths, gaps and risk flags for every applicant.</li>
@@ -350,37 +290,35 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
             <li>A public jobs board where candidates browse roles and apply, with automatic emails to applicants.</li>
           </ul>
           <div class="tech"><span>LLM screening</span><span>Structured scoring</span><span>Email automation</span><span>Lovable</span></div>
-          <div class="links">
-            <a href="https://talent-tuner-74.lovable.app/" target="_blank" rel="noopener">Open live app ↗</a>
-          </div>
-        </div>
+        </details>
       </article>
 
       <!-- UrbanrisePro -->
-      <article class="project rev">
-        <div class="media">
-          <img src="assets/urbanrisepro.webp" width="1000" height="608" alt="UrbanrisePro sign-in screen with English and Tamil language toggle and separate resident, provider and admin access" loading="lazy">
-        </div>
-        <div>
+      <article class="tile">
+        <div class="shot"><img src="assets/urbanrisepro.webp" width="1000" height="608" alt="UrbanrisePro sign-in screen with English and Tamil language toggle and separate resident, provider and admin access" loading="lazy"></div>
+        <div class="tile-head">
           <div class="tagline"><span class="pill live">Live</span><span class="pill wip">Still in progress</span><span class="pill">Full stack · Marketplace</span></div>
           <h3>UrbanrisePro: hyperlocal services marketplace for Tamil Nadu</h3>
           <p class="what">A mobile-first board that connects residents of Tier 2 and 3 towns with verified local electricians, plumbers and cleaners, in English and Tamil.</p>
+        </div>
+        <div class="links">
+          <a href="https://urbanrisepro.vercel.app/" target="_blank" rel="noopener">Open live app ↗</a>
+          <a href="https://github.com/archiesrakhi87-art/Urbanrise-Pro" target="_blank" rel="noopener">View code ↗</a>
+        </div>
+        <details class="more">
+          <summary>More details</summary>
           <ul>
             <li>Resident, provider and admin roles: booking workflow, reviews, disputes, a KYC verification queue and a metrics dashboard.</li>
             <li>OpenAPI-first REST API (Express, PostgreSQL, Drizzle ORM, Zod) with generated React Query hooks.</li>
             <li>OTP phone login, and KYC documents stored privately behind short-lived signed URLs.</li>
           </ul>
           <div class="tech"><span>React 19</span><span>TypeScript</span><span>Express</span><span>PostgreSQL</span><span>Drizzle</span><span>Zod</span><span>i18next</span></div>
-          <div class="links">
-            <a href="https://urbanrisepro.vercel.app/" target="_blank" rel="noopener">Open live app ↗</a>
-            <a href="https://github.com/archiesrakhi87-art/Urbanrise-Pro" target="_blank" rel="noopener">View code ↗</a>
-          </div>
-        </div>
+        </details>
       </article>
 
       <!-- Ramcharitmanas -->
-      <article class="project">
-        <div class="media diagram">
+      <article class="tile">
+        <div class="diagram">
           <div class="reel">
             <div class="phone" role="img" aria-label="Illustration of a vertical reel with a verse shown on a scroll card">
               <div class="scroll">Verse on screen<br>exactly as printed</div>
@@ -394,53 +332,196 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
             </div>
           </div>
         </div>
-        <div>
+        <div class="tile-head">
           <div class="tagline"><span class="pill wip">In progress</span><span class="pill">AI automation · n8n</span></div>
           <h3>Sampurna Ramcharitmanas: AI reels pipeline</h3>
           <p class="what">An AI content pipeline for a devotional Instagram and Facebook page that retells the Ramcharitmanas verse by verse.</p>
+        </div>
+        <details class="more">
+          <summary>More details</summary>
           <ul>
             <li>Turns each verse into a 45-second Hindi reel or carousel with the exact verse on screen, images matched to its meaning and an ElevenLabs voiceover.</li>
             <li>A Google Sheets control panel tracks every verse, script, caption, hashtag, video link and status.</li>
             <li>A person checks every verse, and nothing posts until it is approved from Telegram or the sheet.</li>
           </ul>
           <div class="tech"><span>n8n</span><span>Claude</span><span>ElevenLabs</span><span>OpenRouter</span><span>Google Sheets</span><span>Telegram</span><span>Meta Business Suite</span></div>
-        </div>
-      </article>
-
-      <!-- n8n workflows -->
-      <article class="project rev">
-        <div class="media diagram">
-          <div class="flow">
-            <div class="row"><span class="node">Sheet row</span><span class="arrow">→</span><span class="node hl">GPT-4o-mini prompt</span><span class="arrow">→</span><span class="node">Replicate (Kling)</span><span class="arrow">→</span><span class="node ok">video URL</span></div>
-            <div class="row"><span class="node">Drive PDF</span><span class="arrow">→</span><span class="node">extract text</span><span class="arrow">→</span><span class="node hl">OpenAI embeddings</span><span class="arrow">→</span><span class="node ok">Supabase vectors</span></div>
-            <div class="row"><span class="node">Chat</span><span class="arrow">→</span><span class="node hl">Claude agent + JSON parser</span><span class="arrow">→</span><span class="node ok">YouTube chapters</span></div>
-            <div class="row"><span class="node">Job boards</span><span class="arrow">→</span><span class="node hl">resume match score</span><span class="arrow">→</span><span class="node ok">Sheet + daily email</span></div>
-          </div>
-          <div class="cap">Workflow exports available on request.</div>
-        </div>
-        <div>
-          <div class="tagline"><span class="pill">AI automation</span><span class="pill">Integration</span></div>
-          <h3>n8n AI and integration workflows</h3>
-          <p class="what">Smaller automations that each solve one job end to end.</p>
-          <ul>
-            <li><b>AI video pipeline:</b> a new sheet row has GPT-4o-mini write a video prompt, calls the Replicate (Kling) API, waits for the render and writes the link back.</li>
-            <li><b>Embeddings pipeline:</b> turns a PDF FAQ from Google Drive into OpenAI embeddings stored in a Supabase vector store.</li>
-            <li><b>YouTube chapter generator:</b> a Claude agent with a structured JSON output parser builds chapter timestamps from captions and updates the video through the YouTube API.</li>
-            <li><b>Daily job-search workflow:</b> self-hosted, scores new job posts against my resume, logs matches to a Google Sheet and emails a daily report, all within free-tier limits.</li>
-            <li><b>Form-to-Slack alerts</b> with conditional routing.</li>
-          </ul>
-          <div class="tech"><span>n8n</span><span>OpenAI</span><span>Claude</span><span>Replicate</span><span>Supabase</span><span>Google APIs</span><span>Slack</span></div>
-        </div>
+        </details>
       </article>
 
       <!-- Coming next -->
-      <div class="next">
+      <div class="tile w4 next">
         <div>
-          <div class="eyebrow" style="color:#c7d2fe">Building next</div>
+          <div class="eyebrow">Building next</div>
           <h3>PunchPilot: a recorded live run and the write-up</h3>
           <p>The live guard models now catch 51 of my 59 attacks. Next I'm adding a recorded live Groq run to the web app and writing up the project, including the 8 calm, made-up claims that still get past the input checks.</p>
         </div>
         <div class="stack"><span>Live recording</span><span>Groq</span><span>Write-up</span><span>Red-team misses</span></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTOMATIONS -->
+  <section id="automations">
+    <div class="wrap">
+      <div class="eyebrow">Automations</div>
+      <h2>PunchPilot's four n8n workflows</h2>
+      <p class="sub">Each uses n8n's AI Agent with a Groq Chat Model and an MCP Client Tool that calls wfm-mcp over HTTP. These agents can only read: each workflow's MCP Client Tool selects only read tools, and the email says the manager makes the final decision.</p>
+      <div class="wf-grid">
+        <figure class="wf-card feature" data-workflow="/workflows/jira_daily_sweep.json">
+          <div class="trig">every weekday 9 AM, or by hand</div>
+          <h3>PunchPilot: daily Jira sweep</h3>
+          <p>The same path for up to 10 open tickets with the <code>wfm</code> label: reads the ticket's labels, screens its text, checks it, asks the manager by Gmail; on approval posts the reply and moves it to Done, on decline adds <code>needs-human</code>.</p>
+          <div class="wf-canvas">
+            <ul class="wf-fallback" aria-label="Nodes in the daily Jira sweep workflow">
+<li class="trigger">Every weekday 9 AM<small>schedule</small></li>
+<li class="trigger">Run by hand<small>manual</small></li>
+<li>Settings<small>set</small></li>
+<li>Open WFM tickets<small>Jira</small></li>
+<li>Read labels and screen text<small>code</small></li>
+<li>Can the agent check it?<small>if</small></li>
+<li class="ai">AI Agent<small>AI agent</small></li>
+<li class="ai">Groq Chat Model<small>Groq model</small></li>
+<li class="ai">wfm-mcp tools<small>MCP client tool</small></li>
+<li>Ask the manager<small>Gmail</small></li>
+<li>Approved?<small>if</small></li>
+<li>Post the reply<small>HTTP request</small></li>
+<li>Label checked<small>HTTP request</small></li>
+<li>Find the move to Done<small>HTTP request</small></li>
+<li>Pick the move to Done<small>code</small></li>
+<li>Move to Done<small>HTTP request</small></li>
+<li>Label needs-human<small>HTTP request</small></li>
+<li>Tell the manager<small>Gmail</small></li>
+            </ul>
+          </div>
+          <figcaption class="wf-links">
+            <a href="https://github.com/archiesrakhi87-art/punchpilot/blob/main/n8n/jira_daily_sweep.json" target="_blank" rel="noopener">JSON on GitHub ↗</a>
+            <a href="#punchpilot">PunchPilot</a>
+          </figcaption>
+        </figure>
+
+        <figure class="wf-card" data-workflow="/workflows/jira_ticket_triage.json">
+          <div class="trig">a Jira webhook, its signature checked first</div>
+          <h3>PunchPilot: Jira ticket triage</h3>
+          <p>Reads the ticket's labels, screens its text, checks it, asks the manager by Gmail; on approval posts the reply and moves it to Done, on decline adds <code>needs-human</code>.</p>
+          <div class="wf-canvas">
+            <ul class="wf-fallback" aria-label="Nodes in the Jira ticket triage workflow">
+<li class="trigger">Jira webhook<small>webhook</small></li>
+<li>Check signature<small>code</small></li>
+<li>Settings<small>set</small></li>
+<li>Read labels and screen text<small>code</small></li>
+<li>Can the agent check it?<small>if</small></li>
+<li class="ai">AI Agent<small>AI agent</small></li>
+<li class="ai">Groq Chat Model<small>Groq model</small></li>
+<li class="ai">wfm-mcp tools<small>MCP client tool</small></li>
+<li>Ask the manager<small>Gmail</small></li>
+<li>Approved?<small>if</small></li>
+<li>Post the reply<small>HTTP request</small></li>
+<li>Label checked<small>HTTP request</small></li>
+<li>Find the move to Done<small>HTTP request</small></li>
+<li>Pick the move to Done<small>code</small></li>
+<li>Move to Done<small>HTTP request</small></li>
+<li>Label needs-human<small>HTTP request</small></li>
+<li>Tell the manager<small>Gmail</small></li>
+            </ul>
+          </div>
+          <figcaption class="wf-links">
+            <a href="https://github.com/archiesrakhi87-art/punchpilot/blob/main/n8n/jira_ticket_triage.json" target="_blank" rel="noopener">JSON on GitHub ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="wf-card" data-workflow="/workflows/weekly_timesheet_audit.json">
+          <div class="trig">every Monday 8 AM, or by hand</div>
+          <h3>PunchPilot: weekly timesheet audit</h3>
+          <p>Lists errors per site for the week, adds detail where needed, emails the manager a summary.</p>
+          <div class="wf-canvas">
+            <ul class="wf-fallback" aria-label="Nodes in the weekly timesheet audit workflow">
+<li class="trigger">Every Monday 8 AM<small>schedule</small></li>
+<li class="trigger">Run by hand<small>manual</small></li>
+<li>Settings<small>set</small></li>
+<li class="ai">AI Agent<small>AI agent</small></li>
+<li class="ai">Groq Chat Model<small>Groq model</small></li>
+<li class="ai">wfm-mcp tools<small>MCP client tool</small></li>
+<li>Email the manager<small>Gmail</small></li>
+            </ul>
+          </div>
+          <figcaption class="wf-links">
+            <a href="https://github.com/archiesrakhi87-art/punchpilot/blob/main/n8n/weekly_timesheet_audit.json" target="_blank" rel="noopener">JSON on GitHub ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="wf-card" data-workflow="/workflows/shift_swap_request.json">
+          <div class="trig">an n8n form asking for a swap request id</div>
+          <h3>PunchPilot: shift swap request</h3>
+          <p>Checks the request, suggests cover if it fails, emails the manager.</p>
+          <div class="wf-canvas">
+            <ul class="wf-fallback" aria-label="Nodes in the shift swap request workflow">
+<li class="trigger">Swap request form<small>form</small></li>
+<li>Settings<small>set</small></li>
+<li class="ai">AI Agent<small>AI agent</small></li>
+<li class="ai">Groq Chat Model<small>Groq model</small></li>
+<li class="ai">wfm-mcp tools<small>MCP client tool</small></li>
+<li>Email the manager<small>Gmail</small></li>
+            </ul>
+          </div>
+          <figcaption class="wf-links">
+            <a href="https://github.com/archiesrakhi87-art/punchpilot/blob/main/n8n/shift_swap_request.json" target="_blank" rel="noopener">JSON on GitHub ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="note">Both Jira workflows (the daily sweep and the ticket triage) were run end to end in a local Docker n8n on 27 Dec 2026, with the manager's approval by Gmail. The files in <code>n8n/</code> still have their original settings, so check each node after import. Interactive previews are loaded from n8n's preview service.</p>
+    </div>
+  </section>
+
+  <!-- DOCKER -->
+  <section id="docker" class="band">
+    <div class="wrap">
+      <div class="eyebrow">Run it with Docker</div>
+      <h2>PunchPilot in one compose file</h2>
+      <p class="sub">One image holds everything: the wfm-mcp server, the agent, the manager command line and the Jira agent. <code>docker-compose.yml</code> starts wfm-mcp and n8n together on one private network.</p>
+      <div class="docker-grid">
+        <div>
+          <ul class="facts">
+            <li>Both ports are bound to 127.0.0.1, so only your own computer can reach them.</li>
+            <li>Secrets come from .env at run time; .dockerignore keeps .env, .git and local .db files out of the image. The container runs as a normal user, not root, and keeps the approval queue and usage counts in /state.</li>
+            <li>The docker job in GitHub Actions builds the image on every push, runs the ticket eval inside it and checks that the server refuses calls without the token.</li>
+          </ul>
+          <div class="cmds">
+            <div class="cmd"><code>git clone https://github.com/archiesrakhi87-art/punchpilot
+cd punchpilot</code><button class="copy" type="button" data-copy="git clone https://github.com/archiesrakhi87-art/punchpilot&#10;cd punchpilot">Copy</button></div>
+            <div class="cmd"><code>copy .env.example .env <span class="c"># then set PUNCHPILOT_MCP_TOKEN (24+ characters) and, for the agent, GROQ_API_KEY</span></code><button class="copy" type="button" data-copy="copy .env.example .env">Copy</button></div>
+            <div class="cmd"><code>docker compose build</code><button class="copy" type="button" data-copy="docker compose build">Copy</button></div>
+            <div class="cmd"><code>docker compose up -d <span class="c"># wfm-mcp on http://127.0.0.1:8000/mcp, n8n on http://localhost:5678</span></code><button class="copy" type="button" data-copy="docker compose up -d">Copy</button></div>
+            <div class="cmd"><code>docker compose run --rm jira eval <span class="c"># the 40 synthetic tickets, no keys needed</span></code><button class="copy" type="button" data-copy="docker compose run --rm jira eval">Copy</button></div>
+            <div class="cmd"><code>docker compose down <span class="c"># stop; the approval queue stays in the punchpilot_state volume</span></code><button class="copy" type="button" data-copy="docker compose down">Copy</button></div>
+          </div>
+          <p class="note">The commands are from the PunchPilot README, written for PowerShell. Full steps, including the agent on Groq and the manager command line, are in the <a href="https://github.com/archiesrakhi87-art/punchpilot" target="_blank" rel="noopener">README</a>.</p>
+          <p class="sr-only" id="copy-status" aria-live="polite"></p>
+        </div>
+
+        <div>
+          <div class="services" role="img" aria-label="docker-compose services: wfm-mcp from the punchpilot image on 127.0.0.1 port 8000 and n8n from n8n's official image on 127.0.0.1 port 5678, on one private network; n8n's MCP Client Tool calls wfm-mcp at http://wfm-mcp:8000/mcp. The agent and jira services run once on demand from the same punchpilot image. wfm-mcp, agent and jira share the punchpilot_state volume; n8n keeps its data in the n8n_data volume.">
+            <h3>docker-compose.yml</h3>
+            <div class="svc-net">
+              <small>one private network</small>
+              <div class="svc-row">
+                <div class="svc n8n"><b>n8n</b><span>docker.n8n.io/n8nio/n8n</span><span>127.0.0.1:5678</span></div>
+                <div class="svc"><b>wfm-mcp</b><span>punchpilot:latest</span><span>127.0.0.1:8000</span></div>
+              </div>
+              <div class="svc-link">MCP Client Tool <i></i> http://wfm-mcp:8000/mcp</div>
+              <div class="svc-row">
+                <div class="svc once"><b>agent</b><span>punchpilot:latest</span><span>runs once on demand</span></div>
+                <div class="svc once"><b>jira</b><span>punchpilot:latest</span><span>runs once on demand</span></div>
+              </div>
+              <div class="vol"><span>punchpilot_state: wfm-mcp, agent, jira</span><span>n8n_data: n8n</span></div>
+            </div>
+          </div>
+          <div class="side-card"><code>docker-compose.studio.yml</code> runs LangGraph Studio on 127.0.0.1:2024.</div>
+          <div class="links" style="margin-top:16px">
+            <a class="go" href="https://github.com/archiesrakhi87-art/punchpilot" target="_blank" rel="noopener">View the code ↗</a>
+            <a href="punchpilot.html">Read the case study</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -452,7 +533,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
       <h2>What I work with</h2>
       <p class="sub">Hands-on skills I have used in the projects above and in client work.</p>
       <div class="grid3">
-        <div class="card">
+        <div class="card span2">
           <h4>GenAI and LLM</h4>
           <div class="chips"><span>OpenAI API</span><span>Claude API</span><span>Gemini API</span><span>Groq API</span><span>LangChain</span><span>LangGraph</span><span>Prompt engineering</span><span>Structured outputs</span><span>Function calling</span><span>Embeddings</span><span>pgvector (Supabase)</span><span>RAG</span><span>Reranking</span><span>AI agents</span><span>MCP (own server)</span><span>LLM guardrails</span><span>Human-in-the-loop approval</span><span>Chatbots</span><span>Voice bots (Whisper)</span><span>LLM evaluation</span></div>
         </div>
@@ -481,7 +562,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
   </section>
 
   <!-- EXPERIENCE -->
-  <section id="experience">
+  <section id="experience" class="band">
     <div class="wrap">
       <div class="eyebrow">Experience</div>
       <h2>Where I have worked</h2>
@@ -541,9 +622,10 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
   <section id="contact">
     <div class="wrap">
       <div class="contact">
+        <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
         <div class="eyebrow">Contact</div>
         <h2>Let's talk about your next AI project</h2>
-        <p class="sub" style="margin:0 auto">I'm looking for AI automation, GenAI and integration roles, remote or in Chennai, and I can start right away.</p>
+        <p class="sub">I'm looking for AI automation, GenAI and integration roles, remote or in Chennai, and I can start right away.</p>
         <p class="reach"><a href="mailto:archna.work01@gmail.com">archna.work01@gmail.com</a><span aria-hidden="true"> · </span><a href="tel:+917397654588">+91 73976 54588</a></p>
         <div class="cta">
           <a class="btn btn-primary" href="mailto:archna.work01@gmail.com">Email me</a>
@@ -561,6 +643,11 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
 </footer>
 <!-- AskArchna chat assistant, served from askarchna.vercel.app. -->
 <script src="assets/askarchna-widget.js" data-app="portfolio" data-api="https://askarchna.vercel.app" defer></script>
+<!-- Workflow canvases: n8n's official web component, version pinned. -->
+<script src="https://cdn.jsdelivr.net/npm/@webcomponents/webcomponentsjs@2.0.0/webcomponents-loader.js" defer></script>
+<script src="https://www.unpkg.com/lit@2.0.0-rc.2/polyfill-support.js" defer></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@n8n_io/n8n-demo-component@1.0.20/n8n-demo.bundled.js"></script>
+<script type="module" src="assets/js/automations.js"></script>
 <!-- Vercel Web Analytics: counts visits once Analytics is turned on for this project in Vercel. -->
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
