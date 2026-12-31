@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/motion.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>(function(){var d=document.documentElement,s=null;d.classList.add("js");try{s=localStorage.getItem("ak-motion")}catch(e){}var r=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(s?s==="on":!r)d.classList.add("motion-ok");else d.setAttribute("data-motion","paused")})()</script>
 <script src="assets/js/site.js" defer></script>
 </head>
 <body>
@@ -36,11 +36,11 @@
       </nav>
       <button class="icon-btn motion-btn" type="button" aria-pressed="false" aria-label="Pause motion">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="when-running" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="when-paused" d="M8 5v14l11-7z"/></svg>
-        <span class="lbl" aria-hidden="true"><span class="when-running">Pause motion</span><span class="when-paused">Play motion</span></span>
+        <span class="lbl" aria-hidden="true"><span class="when-running">Pause<span class="w"> motion</span></span><span class="when-paused">Play<span class="w"> motion</span></span></span>
       </button>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="cs-nav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        Menu
+        <span class="mlbl">Menu</span>
       </button>
     </div>
   </div>

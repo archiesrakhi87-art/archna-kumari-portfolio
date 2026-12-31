@@ -1,84 +1,86 @@
-/* Motion. Content is visible by default; every "before" state lives inside
-   the guards below, so reduced motion, older browsers and no-JS see the
+/* Motion. Everything here runs only while <html> has the class "motion-ok".
+   The small script in each page's <head> adds it unless the visitor's device
+   asks for reduced motion or they pressed "Pause motion"; the header button
+   turns it on or off (and the choice is saved). Content is always visible
+   without the class, so no-JS, paused and reduced-motion visitors see the
    finished page. */
 
+/* page-to-page cross-fade and PunchPilot title morph (browser-level, so it
+   follows the device setting) */
 @media (prefers-reduced-motion: no-preference){
-  /* M9: page-to-page cross-fade, PunchPilot title morph */
   @view-transition{navigation:auto}
-  ::view-transition-old(root),::view-transition-new(root){animation-duration:220ms}
-  ::view-transition-group(pp-title){animation-duration:420ms;animation-timing-function:var(--ease-in-out)}
-
-  /* M1: one hero entrance, staggered; the H1 stays visible (LCP) */
-  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-  .hero .badge,.hero .role,.hero .lead,.hero .cta,.hero .minor-links,.hero-media,
-  .cs-hero .back,.cs-hero .eyebrow,.cs-hero .role,.cs-hero .cta,.cs-hero .demo{animation:rise 560ms var(--ease-out) both}
-  .hero .badge{animation-delay:0ms}
-  .hero h1 .grad,.cs-hero h1 .grad{display:inline-block;animation:wipe 700ms var(--ease-out) 140ms both}
-  .hero .role,.cs-hero .role{animation-delay:210ms}
-  .hero .lead{animation-delay:280ms}
-  .hero .cta,.cs-hero .cta{animation-delay:350ms}
-  .hero .minor-links{animation-delay:420ms}
-  .hero-media,.cs-hero .demo{animation-delay:420ms}
-
-  /* M2: the aurora drifts slowly; the only loop on the page */
-  @keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(8%,10%) scale(1.12)}}
-  @keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-10%,8%) scale(.92)}}
-  @keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-6%,-8%) scale(1.08)}}
-  .aurora .a1{animation:drift1 32s var(--ease-in-out) infinite}
-  .aurora .a2{animation:drift2 38s var(--ease-in-out) infinite}
-  .aurora .a3{animation:drift3 28s var(--ease-in-out) infinite}
-
-  /* M8: hover polish handled by transitions in base.css */
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:240ms}
+  ::view-transition-group(pp-title){animation-duration:450ms;animation-timing-function:var(--ease-in-out)}
 }
 
-@media (prefers-reduced-motion: no-preference){
-  @supports (animation-timeline: view()){
-    /* M3: scroll reveals */
-    @keyframes reveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-    .tile,.wf-card,.card,.tl,.cert,.lesson,.services,.cmd,.facts li,section h2,section .sub{
-      animation:reveal linear both;
-      animation-duration:1ms;
-      animation-timeline:view();
-      animation-range:entry 0% cover 28%;
-    }
+@property --frame-angle{syntax:"<angle>";inherits:false;initial-value:140deg}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes shimmer{to{background-position:200% center}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(110,231,160,.55)}70%{box-shadow:0 0 0 10px rgba(110,231,160,0)}100%{box-shadow:0 0 0 0 rgba(110,231,160,0)}}
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(18%,14%) scale(1.18)}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-20%,16%) scale(.86)}}
+@keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-14%,-16%) scale(1.14)}}
+@keyframes glowpulse{0%,100%{box-shadow:0 0 0 3px rgba(79,227,193,.10)}50%{box-shadow:0 0 0 6px rgba(79,227,193,.22),0 0 22px rgba(79,227,193,.35)}}
+@keyframes flowdash{to{background-position:-40px 0,0 0}}
+@keyframes framespin{to{--frame-angle:500deg}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
 
-    /* M5: pipeline nodes light up one by one */
-    @keyframes lightnode{from{border-color:var(--line);color:var(--muted);box-shadow:none}to{}}
-    @keyframes fadeArrow{from{opacity:.15;transform:translateX(-4px)}to{opacity:1;transform:none}}
-    .flow .node{
-      animation:lightnode linear both;animation-duration:1ms;animation-timeline:view();
-      animation-range:entry calc(10% + var(--i,0) * 5%) cover calc(30% + var(--i,0) * 5%);
-    }
-    .flow .arrow{
-      animation:fadeArrow linear both;animation-duration:1ms;animation-timeline:view();
-      animation-range:entry calc(10% + var(--i,0) * 5%) cover calc(30% + var(--i,0) * 5%);
-    }
-    @keyframes drawX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-    .svc-link i{animation:drawX linear both;animation-duration:1ms;animation-timeline:view();animation-range:entry 20% cover 45%}
+/* M1: hero entrance, staggered; the H1 itself stays visible (LCP) */
+html.motion-ok .hero .badge,html.motion-ok .hero .role,html.motion-ok .hero .lead,html.motion-ok .hero .cta,
+html.motion-ok .hero .minor-links,html.motion-ok .hero-media,html.motion-ok .stats .stat,
+html.motion-ok .cs-hero .back,html.motion-ok .cs-hero .eyebrow,html.motion-ok .cs-hero .role,html.motion-ok .cs-hero .cta,html.motion-ok .cs-hero .demo{animation:rise 700ms var(--ease-out) both}
+html.motion-ok .hero .role,html.motion-ok .cs-hero .role{animation-delay:180ms}
+html.motion-ok .hero .lead{animation-delay:260ms}
+html.motion-ok .hero .cta,html.motion-ok .cs-hero .cta{animation-delay:340ms}
+html.motion-ok .hero .minor-links{animation-delay:420ms}
+html.motion-ok .hero-media,html.motion-ok .cs-hero .demo{animation-delay:380ms}
+html.motion-ok .stats .stat:nth-child(1){animation-delay:500ms}
+html.motion-ok .stats .stat:nth-child(2){animation-delay:580ms}
+html.motion-ok .stats .stat:nth-child(3){animation-delay:660ms}
+html.motion-ok .stats .stat:nth-child(4){animation-delay:740ms}
 
-    /* M6: timeline line draws as you scroll */
-    @keyframes drawY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-    .timeline::after{animation:drawY linear both;animation-duration:1ms;animation-timeline:view();animation-range:entry 30% exit 60%}
+/* H1 second line: wipes in, then the aqua-to-amber gradient keeps flowing */
+html.motion-ok .grad{display:inline-block;background-image:linear-gradient(90deg,var(--brand),var(--brand-2),var(--brand));background-size:200% auto;animation:wipe 800ms var(--ease-out) 120ms both,shimmer 6s linear 1s infinite}
 
-    /* M7: case-study reading progress */
-    @keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-    .progress{animation:progress linear both;animation-duration:1ms;animation-timeline:scroll(root)}
-  }
+/* "Available" dot pulses */
+html.motion-ok .badge i{animation:pulse 2.2s ease-out infinite}
+
+/* M2: aurora drifts */
+html.motion-ok .aurora .a1{animation:drift1 16s var(--ease-in-out) infinite}
+html.motion-ok .aurora .a2{animation:drift2 19s var(--ease-in-out) infinite}
+html.motion-ok .aurora .a3{animation:drift3 14s var(--ease-in-out) infinite}
+
+/* video frames: the gradient border slowly turns */
+html.motion-ok .frame{background:conic-gradient(from var(--frame-angle),rgba(79,227,193,.8),rgba(255,181,71,.6),rgba(42,54,70,.6),rgba(79,227,193,.8));animation:framespin 9s linear infinite}
+
+/* M3: scroll reveals (site.js adds .rv, then .in as each block comes into view) */
+html.motion-ok .rv{opacity:0;transform:translateY(36px) scale(.97);transition:opacity 700ms var(--ease-out),transform 700ms var(--ease-out),box-shadow var(--dur) var(--ease-out),border-color var(--dur) ease;transition-delay:calc(var(--d,0) * 90ms)}
+html.motion-ok .rv.in{opacity:1;transform:none}
+html.motion-ok .tile.rv.in:hover,html.motion-ok .tile.rv.in:focus-within,html.motion-ok .card.rv.in:hover{transform:translateY(-3px);transition-delay:0ms}
+
+/* M5: pipeline nodes light up one by one, then the key nodes keep a soft pulse */
+html.motion-ok .flow.rvf .node,html.motion-ok .flow.rvf .arrow{opacity:.12;transform:translateY(8px);transition:opacity 450ms var(--ease-out),transform 450ms var(--ease-out);transition-delay:calc(var(--i,0) * 110ms)}
+html.motion-ok .flow.rvf.in .node,html.motion-ok .flow.rvf.in .arrow{opacity:1;transform:none}
+html.motion-ok .flow.rvf.in .node.hl{animation:glowpulse 2.6s ease-in-out 1.6s infinite}
+
+/* compose diagram: the MCP link carries a moving dash */
+html.motion-ok .svc-link i{height:3px;background:repeating-linear-gradient(90deg,var(--bg) 0 6px,transparent 6px 20px),linear-gradient(90deg,var(--brand-2),var(--brand));background-size:40px 100%,100% 100%;animation:flowdash 1.2s linear infinite}
+
+/* counters get a small pop when they finish (site.js adds .pop) */
+html.motion-ok .pop{display:inline-block;animation:pop 420ms var(--ease-out)}
+
+/* M6 / M7: timeline line and reading progress follow the scroll where supported */
+@supports (animation-timeline: view()){
+  @keyframes drawY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  @keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  html.motion-ok .timeline::after{animation:drawY linear both;animation-duration:1ms;animation-timeline:view();animation-range:entry 20% exit 70%}
+  html.motion-ok .progress{animation:progress linear both;animation-duration:1ms;animation-timeline:scroll(root)}
 }
+@supports not (animation-timeline: view()){.progress{display:none}}
+html:not(.motion-ok) .progress{display:none}
 
-/* Pause toggle in the header */
-html[data-motion="paused"] *,html[data-motion="paused"] *::before,html[data-motion="paused"] *::after{animation-play-state:paused!important}
-/* a paused page should also show finished reveals, not half-faded ones */
-html[data-motion="paused"] .tile,html[data-motion="paused"] .wf-card,html[data-motion="paused"] .card,html[data-motion="paused"] .tl,
-html[data-motion="paused"] .cert,html[data-motion="paused"] .lesson,html[data-motion="paused"] .services,html[data-motion="paused"] .cmd,
-html[data-motion="paused"] .facts li,html[data-motion="paused"] section h2,html[data-motion="paused"] section .sub,
-html[data-motion="paused"] .flow .node,html[data-motion="paused"] .flow .arrow,html[data-motion="paused"] .svc-link i,
-html[data-motion="paused"] .timeline::after,
-html[data-motion="paused"] .hero *,html[data-motion="paused"] .cs-hero *{animation:none!important}
-
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition-duration:1ms!important}
-  .tile:hover,.tile:focus-within,.card:hover,.btn:hover{transform:none}
-}
+/* without motion: finished states only, no lifts, no smooth scrolling */
+html:not(.motion-ok){scroll-behavior:auto}
+html:not(.motion-ok) *,html:not(.motion-ok) *::before,html:not(.motion-ok) *::after{animation:none!important}
+html:not(.motion-ok) .tile:hover,html:not(.motion-ok) .tile:focus-within,html:not(.motion-ok) .card:hover,html:not(.motion-ok) .btn:hover{transform:none}

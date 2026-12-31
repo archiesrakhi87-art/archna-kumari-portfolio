@@ -4,25 +4,56 @@
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // ----- pause motion (saved; starts paused when the OS asks for less motion)
+  // ----- motion on/off. The inline script in <head> sets the starting state
+  // (off when the device asks for reduced motion, or after "Pause motion").
   var KEY = "ak-motion";
-  var saved = null;
-  try { saved = localStorage.getItem(KEY); } catch (e) {}
-  function paused() { return root.getAttribute("data-motion") === "paused"; }
+  function paused() { return !root.classList.contains("motion-ok"); }
   function setMotion(p, save) {
+    root.classList.toggle("motion-ok", !p);
     if (p) root.setAttribute("data-motion", "paused"); else root.removeAttribute("data-motion");
-    document.querySelectorAll(".motion-btn").forEach(function (b) { b.setAttribute("aria-pressed", p ? "true" : "false"); });
+    document.querySelectorAll(".motion-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", p ? "true" : "false");
+      b.setAttribute("aria-label", p ? "Play motion" : "Pause motion");
+    });
     if (save) { try { localStorage.setItem(KEY, p ? "paused" : "on"); } catch (e) {} }
+    if (!p) revealAll();
   }
-  setMotion(saved ? saved === "paused" : reduce.matches, false);
+  var revealAll = function () {};
 
   function ready(fn) { if (document.readyState !== "loading") fn(); else document.addEventListener("DOMContentLoaded", fn); }
 
   ready(function () {
+    setMotion(paused(), false);
     document.querySelectorAll(".motion-btn").forEach(function (b) {
-      b.setAttribute("aria-pressed", paused() ? "true" : "false");
       b.addEventListener("click", function () { setMotion(!paused(), true); });
     });
+
+    // ----- scroll reveals: blocks fade up, pipeline nodes light up in turn
+    var rvSel = "#projects .tile, .wf-card, .card, .tl, .cert, .lesson, .services, .side-card, .cmd, .facts li, section h2, section .sub, .phases .card, .narrow > p, table";
+    var blocks = [];
+    document.querySelectorAll(rvSel).forEach(function (el) {
+      if (el.closest(".hero, .cs-hero, .contact")) return;
+      el.classList.add("rv"); blocks.push(el);
+    });
+    // stagger siblings in the same grid
+    blocks.forEach(function (el) {
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains("rv"); });
+      el.style.setProperty("--d", String(Math.min(sibs.indexOf(el), 5)));
+    });
+    var flows = document.querySelectorAll(".flow");
+    flows.forEach(function (f) { f.classList.add("rvf"); });
+    if ("IntersectionObserver" in window) {
+      var rio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); rio.unobserve(en.target); } });
+      }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+      blocks.forEach(function (el) { rio.observe(el); });
+      flows.forEach(function (el) { rio.observe(el); });
+      revealAll = function () { blocks.concat(Array.prototype.slice.call(flows)).forEach(function (el) {
+        var r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add("in"); }); };
+    } else {
+      blocks.forEach(function (el) { el.classList.add("in"); });
+      flows.forEach(function (el) { el.classList.add("in"); });
+    }
 
     // ----- mobile menu
     var btn = document.querySelector(".menu-btn");
@@ -66,13 +97,13 @@
     function run(el) {
       var target = parseFloat(el.dataset.target), dec = +el.dataset.dec, rest = el.dataset.rest;
       var final = el.dataset.target + rest;
-      if (reduce.matches || paused() || !target) { el.textContent = final; return; }
+      if (paused() || !target) { el.textContent = final; return; }
       var t0 = null, D = 1200;
       function step(t) {
         if (t0 === null) t0 = t;
         var p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3);
         el.textContent = (target * e).toFixed(dec) + rest;
-        if (p < 1) requestAnimationFrame(step); else el.textContent = final;
+        if (p < 1) requestAnimationFrame(step); else { el.textContent = final; el.classList.add("pop"); }
       }
       el.textContent = (0).toFixed(dec) + rest;
       requestAnimationFrame(step);
